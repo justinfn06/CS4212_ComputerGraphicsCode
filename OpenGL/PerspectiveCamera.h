@@ -10,6 +10,8 @@ public:
 
     void move(float forwardAmount, float rightAmount);
 
+    void rotate(float yawDegrees, float pitchDegrees);
+
     glm::mat4 viewMatrix() const;
     glm::mat4 projectionMatrix(float aspect) const;
 

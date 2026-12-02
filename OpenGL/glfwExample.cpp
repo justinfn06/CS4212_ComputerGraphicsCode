@@ -25,8 +25,12 @@ int main(int argc, char* argv[])
 
         GLFWwindow* handle = window.get();
 
+        double previousFrameTime = glfwGetTime();
+
         while (!glfwWindowShouldClose(handle)) {
             const double frameStart = glfwGetTime();
+            const float deltaTime = static_cast<float>(frameStart - previousFrameTime);
+            previousFrameTime = frameStart;
 
             int width, height;
             glfwGetFramebufferSize(handle, &width, &height);
@@ -35,7 +39,31 @@ int main(int argc, char* argv[])
             glfwSwapBuffers(handle);
             glfwPollEvents();
 
-            const float step = 0.05f;
+            const float moveSpeed = 1.5f;
+            const float lookSpeed = 60.0f;
+            const float step = moveSpeed * deltaTime;
+            const float turn = lookSpeed * deltaTime;
+
+            float yaw = 0.0f;
+            float pitch = 0.0f;
+
+            if (glfwGetKey(handle, GLFW_KEY_LEFT) == GLFW_PRESS) {
+                yaw -= turn;
+            }
+            if (glfwGetKey(handle, GLFW_KEY_RIGHT) == GLFW_PRESS) {
+                yaw += turn;
+            }
+            if (glfwGetKey(handle, GLFW_KEY_UP) == GLFW_PRESS) {
+                pitch += turn;
+            }
+            if (glfwGetKey(handle, GLFW_KEY_DOWN) == GLFW_PRESS) {
+                pitch -= turn;
+            }
+
+            if (yaw != 0.0f || pitch != 0.0f) {
+                camera.rotate(yaw, pitch);
+            }
+
             if (glfwGetKey(handle, GLFW_KEY_W) == GLFW_PRESS) {
                 camera.move(step, 0.0f);
             }
@@ -48,11 +76,6 @@ int main(int argc, char* argv[])
             else if (glfwGetKey(handle, GLFW_KEY_D) == GLFW_PRESS) {
                 camera.move(0.0f, step);
             }
-
-            if (glfwGetKey(handle, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
-                glfwSetWindowShouldClose(handle, GLFW_TRUE);
-            }
-
             if (glfwGetKey(handle, GLFW_KEY_T) == GLFW_PRESS) {
                 const double elapsed = glfwGetTime() - frameStart;
                 if (elapsed > 0.0) {

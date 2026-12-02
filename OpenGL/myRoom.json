@@ -39,6 +39,14 @@
           { "type": "rotation", "axis": "Y", "amount": 0.0 },
           { "type": "scale", "amount": [1.0, 1.0, 1.0] }
         ]
+      },
+      {
+        "_name": "testSphere",
+        "_type": "sphere",
+        "center": [0.0, 1.3, -0.35],
+        "radius": 0.25,
+        "subdivisions": 3,
+        "shader": { "_ref": "room" }
       }
     ]
   }

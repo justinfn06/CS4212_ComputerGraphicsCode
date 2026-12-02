@@ -11,6 +11,7 @@
 
 #include "glm/gtc/matrix_transform.hpp"
 #include "model_obj.h"
+#include "Sphere.h"
 
 using nlohmann::json;
 
@@ -100,10 +101,8 @@ static void loadOBJ(const std::filesystem::path& filename,
     ModelOBJ model;
     if (!model.import(filename.string().c_str()) ||
         model.getNumberOfIndices() == 0) {
-        throw std::runtime_error("Could not load OBJ triangles from " +
-                                 filename.string());
+        throw std::runtime_error("error " + filename.string());
     }
-
     const int* indices = model.getIndexBuffer();
     vertices.reserve(static_cast<std::size_t>(model.getNumberOfIndices()) * 6);
 
@@ -121,10 +120,6 @@ static void loadOBJ(const std::filesystem::path& filename,
 SceneData loadScene(const std::filesystem::path& filename)
 {
     std::ifstream input(filename);
-    if (!input) {
-        throw std::runtime_error("Could not open scene file " + filename.string());
-    }
-
     json data;
     input >> data;
     const json& context = data.contains("scene") ? data.at("scene") : data;
@@ -195,6 +190,18 @@ SceneData loadScene(const std::filesystem::path& filename)
             addVertex(mesh.vertices, v0, normal);
             addVertex(mesh.vertices, v1, normal);
             addVertex(mesh.vertices, v2, normal);
+        }
+        else if (type == "sphere") {
+            glm::vec3 center(0.0f);
+            if (shape.contains("center")) {
+                center = parseVec3(shape.at("center"));
+            }
+
+            const float radius = shape.value("radius", 1.0f);
+            const int subdivisions = shape.value("subdivisions", 3);
+
+            mesh.vertices = buildSphereVertices(radius, subdivisions);
+            mesh.modelMatrix = glm::translate(mesh.modelMatrix, center);
         }
         else {
             throw std::runtime_error("Unsupported OpenGL shape: " + type);

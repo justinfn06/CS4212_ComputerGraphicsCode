@@ -19,6 +19,27 @@ void PerspectiveCamera::move(float forwardAmount, float rightAmount)
     position += forward * forwardAmount + right * rightAmount;
 }
 
+void PerspectiveCamera::rotate(float yawDegrees, float pitchDegrees)
+{
+    float yaw = std::atan2(forward.x, -forward.z);
+    float pitch = std::asin(glm::clamp(forward.y, -1.0f, 1.0f));
+
+    yaw += glm::radians(yawDegrees);
+    pitch += glm::radians(pitchDegrees);
+
+    const float pitchLimit = glm::radians(89.0f);
+    pitch = glm::clamp(pitch, -pitchLimit, pitchLimit);
+
+    const float horizontal = std::cos(pitch);
+    forward = glm::vec3(
+        std::sin(yaw) * horizontal,
+        std::sin(pitch),
+        -std::cos(yaw) * horizontal
+    );
+
+    right = glm::normalize(glm::cross(forward, up));
+}
+
 glm::mat4 PerspectiveCamera::viewMatrix() const
 {
     return glm::lookAt(position, position + forward, up);

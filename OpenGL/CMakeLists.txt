@@ -6,6 +6,7 @@ add_executable(glfwExample
     Window.cpp
     GLSL.cpp
     SceneParser_JSON.cpp
+    Sphere.cpp
     ../src/model_obj.cpp
     PerspectiveCamera.cpp
     SceneRenderer.cpp
