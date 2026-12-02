@@ -1,0 +1,45 @@
+{
+  "scene": {
+    "image": {
+      "width": 1000,
+      "height": 750
+    },
+    "camera": [
+      {
+        "_name": "main",
+        "_type": "perspective",
+        "position": [0.0, 1.45, 0.6],
+        "lookatPoint": [0.0, 1.15, -1.2],
+        "focalLength": 1.0,
+        "imagePlaneWidth": 1.6
+      }
+    ],
+    "light": [
+      {
+        "_type": "point",
+        "position": [0.0, 1.65, 0.6],
+        "intensity": [1.0, 1.0, 1.0]
+      }
+    ],
+    "shader": [
+      {
+        "_name": "room",
+        "_type": "Lambertian",
+        "diffuse": [0.85, 0.78, 0.68]
+      }
+    ],
+    "shape": [
+      {
+        "_name": "myRoom",
+        "_type": "mesh",
+        "file": "../renderlib/.inputs/mesh/myRoom/mesh.obj",
+        "shader": { "_ref": "room" },
+        "xform": [
+          { "type": "translate", "amount": [0.0, 0.0, 0.0] },
+          { "type": "rotation", "axis": "Y", "amount": 0.0 },
+          { "type": "scale", "amount": [1.0, 1.0, 1.0] }
+        ]
+      }
+    ]
+  }
+}
