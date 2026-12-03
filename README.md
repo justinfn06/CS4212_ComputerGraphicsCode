@@ -18,6 +18,18 @@ To see the image, do the following:
 3. ..\buildVCPkg\OpenGL\Debug\glfwExample.exe myRoom.json
 
 
+# OpenGL vs Raytracer Comparison
+In the submitted images, the two rendering types have a few differences, but other than these they were nearly identical. The file itself is called comparison.json.
+- The raytracer has a black background while OpenGL has a gray one.
+- The raytracer has shadows and OpenGL does not.
+- Looking closely, you can see some slightly jagged edges on the spheres in OpenGL due to the way they were created while the raytracer is smooth.
+
+
+
+
+
+
+
 # OLD README
 
 This project uses CMake and vcpkg for managing C++ dependencies. It serves as a simple example to test your build setup before we get into more complicted code.
