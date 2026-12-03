@@ -145,16 +145,35 @@ SceneData loadScene(const std::filesystem::path& filename)
 
     scene.lightPosition = parseVec3(context.at("light").at(0).at("position"));
 
-    std::unordered_map<std::string, glm::vec3> diffuseColors;
+    std::unordered_map<std::string, MaterialData> materials;
     if (context.contains("shader")) {
         for (const auto& shader : context.at("shader")) {
-            std::string name = shader.value("name", shader.value("_name", ""));
-            if (shader.contains("diffuse")) {
-                const json& diffuse = shader.at("diffuse");
-                diffuseColors[name] = parseVec3(
-                    diffuse.is_object() ? diffuse.at("data") : diffuse
+            const std::string name =
+                shader.value("name", shader.value("_name", ""));
+            const std::string type =
+                shader.value("type", shader.value("_type", "Lambertian"));
+
+            MaterialData material;
+            if (type == "BlinnPhong") {
+                material.model = ShadingModel::BlinnPhong;
+
+                const json& specular = shader.at("specular");
+                material.specular = parseVec3(
+                    specular.is_object() ? specular.at("data") : specular
                 );
+
+                material.phongExp = shader.at("phongExp").get<float>();
             }
+            else if (type != "Lambertian") {
+                continue;
+            }
+
+            const json& diffuse = shader.at("diffuse");
+            material.diffuse = parseVec3(
+                diffuse.is_object() ? diffuse.at("data") : diffuse
+            );
+
+            materials[name] = material;
         }
     }
 
@@ -168,12 +187,15 @@ SceneData loadScene(const std::filesystem::path& filename)
 
         if (shape.contains("shader")) {
             const json& shader = shape.at("shader");
-            std::string name = shader.value("ref", shader.value("_ref", ""));
-            auto color = diffuseColors.find(name);
-            if (color == diffuseColors.end()) {
-                throw std::runtime_error("No diffuse color for shader: " + name);
+            const std::string name =
+                shader.value("ref", shader.value("_ref", ""));
+
+            const auto material = materials.find(name);
+            if (material == materials.end()) {
+                throw std::runtime_error("Unknown or unsupported material: " + name);
             }
-            mesh.diffuse = color->second;
+
+            mesh.material = material->second;
         }
 
         if (type == "mesh") {

@@ -5,11 +5,25 @@
 
 #include "glm/glm.hpp"
 
+enum class ShadingModel
+{
+    Lambertian,
+    BlinnPhong
+};
+
+struct MaterialData
+{
+    ShadingModel model = ShadingModel::Lambertian;
+    glm::vec3 diffuse{0.7f};
+    glm::vec3 specular{0.0f};
+    float phongExp = 1.0f;
+};
+
 struct MeshData
 {
     std::vector<float> vertices;
     glm::mat4 modelMatrix{1.0f};
-    glm::vec3 diffuse{0.7f};
+    MaterialData material;
 };
 
 struct SceneData

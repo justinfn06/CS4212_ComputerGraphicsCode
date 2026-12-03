@@ -38,10 +38,12 @@
         "diffuse": [0.08, 0.85, 0.18]
       },
       {
-        "_name": "blue",
-        "_type": "Lambertian",
-        "diffuse": [0.08, 0.25, 0.95]
-      }
+      "_name": "blue",
+      "_type": "BlinnPhong",
+      "diffuse": [0.08, 0.25, 0.95],
+      "specular": [0.85, 0.85, 0.85],
+      "phongExp": 32.0
+    }
     ],
     "shape": [
       {

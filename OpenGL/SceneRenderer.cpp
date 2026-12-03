@@ -6,27 +6,42 @@
 #include "SceneParser_JSON.h"
 #include "PerspectiveCamera.h"
 
-SceneRenderer::SceneRenderer(const SceneData& scene)
-    : lightPosition(scene.lightPosition)
+SceneRenderer::ShaderProgram::ShaderProgram(const char* fragmentFile)
 {
-    meshes.reserve(scene.meshes.size());
-
+    sivelab::GLSLObject shader;
     shader.addShader("vertexShader_PrepForPerFragment.glsl",
                      sivelab::GLSLObject::VERTEX_SHADER);
-    shader.addShader("fragmentShader_Lambertian.glsl",
-                     sivelab::GLSLObject::FRAGMENT_SHADER);
+    shader.addShader(fragmentFile, sivelab::GLSLObject::FRAGMENT_SHADER);
 
-    program = shader.createProgram();
-    if (program == 0) {
-        throw std::runtime_error("Shader program linking failed.");
+    id = shader.createProgram();
+    if (id == 0) {
+        throw std::runtime_error(
+            std::string("Could not link shader program for ") + fragmentFile
+        );
     }
 
-    projMatrixID = shader.createUniform("projMatrix");
-    viewMatrixID = shader.createUniform("viewMatrix");
-    modelMatrixID = shader.createUniform("modelMatrix");
-    normalMatrixID = shader.createUniform("normalMatrix");
-    lightPosWorldID = shader.createUniform("lightPosWorld");
-    diffuseComponentID = shader.createUniform("diffuseComponent");
+    projection = shader.createUniform("projMatrix");
+    view = shader.createUniform("viewMatrix");
+    model = shader.createUniform("modelMatrix");
+    normal = shader.createUniform("normalMatrix");
+    lightPosition = shader.createUniform("lightPosWorld");
+    diffuse = shader.createUniform("diffuseComponent");
+    cameraPosition = shader.createUniform("cameraPosWorld");
+    specular = shader.createUniform("specularComponent");
+    phongExp = shader.createUniform("phongExponent");
+}
+
+SceneRenderer::ShaderProgram::~ShaderProgram()
+{
+    glDeleteProgram(id);
+}
+
+SceneRenderer::SceneRenderer(const SceneData& scene)
+    : lightPosition(scene.lightPosition),
+      lambertianProgram("fragmentShader_Lambertian.glsl"),
+      blinnPhongProgram("fragmentShader_BlinnPhong.glsl")
+{
+    meshes.reserve(scene.meshes.size());
 
     glEnable(GL_DEPTH_TEST);
 
@@ -35,7 +50,7 @@ SceneRenderer::SceneRenderer(const SceneData& scene)
         buffers.vertexCount = static_cast<GLsizei>(mesh.vertices.size() / 6);
         buffers.modelMatrix = mesh.modelMatrix;
         buffers.normalMatrix = glm::transpose(glm::inverse(mesh.modelMatrix));
-        buffers.diffuse = mesh.diffuse;
+        buffers.material = mesh.material;
 
         glGenVertexArrays(1, &buffers.vao);
         glBindVertexArray(buffers.vao);
@@ -65,8 +80,6 @@ SceneRenderer::~SceneRenderer()
         glDeleteVertexArrays(1, &mesh.vao);
         glDeleteBuffers(1, &mesh.vbo);
     }
-
-    glDeleteProgram(program);
 }
 
 void SceneRenderer::drawFrame(const PerspectiveCamera& camera,
@@ -83,25 +96,49 @@ void SceneRenderer::drawFrame(const PerspectiveCamera& camera,
     const float aspect = static_cast<float>(width) / height;
     const glm::mat4 projection = camera.projectionMatrix(aspect);
     const glm::mat4 view = camera.viewMatrix();
-
-    shader.activate();
-
-    glUniformMatrix4fv(projMatrixID, 1, GL_FALSE, glm::value_ptr(projection));
-    glUniformMatrix4fv(viewMatrixID, 1, GL_FALSE, glm::value_ptr(view));
-    glUniform4f(lightPosWorldID, lightPosition.x, lightPosition.y,
-                lightPosition.z, 1.0f);
+    const glm::vec3 cameraPosition = camera.worldPosition();
+    const ShaderProgram* activeProgram = nullptr;
 
     for (const MeshBuffers& mesh : meshes) {
-        glUniformMatrix4fv(modelMatrixID, 1, GL_FALSE,
+        const MaterialData& material = mesh.material;
+        const ShaderProgram& program =
+            material.model == ShadingModel::BlinnPhong
+                ? blinnPhongProgram
+                : lambertianProgram;
+
+        if (activeProgram != &program) {
+            glUseProgram(program.id);
+
+            glUniformMatrix4fv(program.projection, 1, GL_FALSE,
+                               glm::value_ptr(projection));
+            glUniformMatrix4fv(program.view, 1, GL_FALSE,
+                               glm::value_ptr(view));
+            glUniform4f(program.lightPosition, lightPosition.x, lightPosition.y,
+                        lightPosition.z, 1.0f);
+
+            if (program.cameraPosition >= 0) {
+                glUniform3fv(program.cameraPosition, 1,
+                             glm::value_ptr(cameraPosition));
+            }
+
+            activeProgram = &program;
+        }
+
+        glUniformMatrix4fv(program.model, 1, GL_FALSE,
                            glm::value_ptr(mesh.modelMatrix));
-        glUniformMatrix4fv(normalMatrixID, 1, GL_FALSE,
+        glUniformMatrix4fv(program.normal, 1, GL_FALSE,
                            glm::value_ptr(mesh.normalMatrix));
-        glUniform3fv(diffuseComponentID, 1, glm::value_ptr(mesh.diffuse));
+        glUniform3fv(program.diffuse, 1, glm::value_ptr(material.diffuse));
+
+        if (material.model == ShadingModel::BlinnPhong) {
+            glUniform3fv(program.specular, 1, glm::value_ptr(material.specular));
+            glUniform1f(program.phongExp, material.phongExp);
+        }
 
         glBindVertexArray(mesh.vao);
         glDrawArrays(GL_TRIANGLES, 0, mesh.vertexCount);
     }
 
     glBindVertexArray(0);
-    shader.deactivate();
+    glUseProgram(0);
 }

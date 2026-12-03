@@ -15,7 +15,7 @@ To see the image, do the following:
 # Running OpenGL
 1. cd OpenGL
 2. cmake --build ..\buildVCPkg --config Debug --target glfwExample
-3. ..\buildVCPkg\OpenGL\Debug\glfwExample.exe
+3. ..\buildVCPkg\OpenGL\Debug\glfwExample.exe myRoom.json
 
 
 # OLD README

@@ -1,12 +1,12 @@
 #pragma once
 
 #include <vector>
+#include "SceneParser_JSON.h"
 
 #include "GLSL.h"
 #include "glm/glm.hpp"
 
 class PerspectiveCamera;
-struct SceneData;
 
 class SceneRenderer
 {
@@ -27,19 +27,33 @@ private:
         GLsizei vertexCount = 0;
         glm::mat4 modelMatrix{1.0f};
         glm::mat4 normalMatrix{1.0f};
-        glm::vec3 diffuse{0.7f};
+        MaterialData material;
     };
 
     std::vector<MeshBuffers> meshes;
     glm::vec3 lightPosition;
 
     sivelab::GLSLObject shader;
-    GLuint program = 0;
+    struct ShaderProgram
+    {
+        explicit ShaderProgram(const char* fragmentFile);
+        ~ShaderProgram();
 
-    GLint projMatrixID;
-    GLint viewMatrixID;
-    GLint modelMatrixID;
-    GLint normalMatrixID;
-    GLint lightPosWorldID;
-    GLint diffuseComponentID;
+        ShaderProgram(const ShaderProgram&) = delete;
+        ShaderProgram& operator=(const ShaderProgram&) = delete;
+
+        GLuint id;
+        GLint projection;
+        GLint view;
+        GLint model;
+        GLint normal;
+        GLint lightPosition;
+        GLint diffuse;
+        GLint cameraPosition;
+        GLint specular;
+        GLint phongExp;
+    };
+
+    ShaderProgram lambertianProgram;
+    ShaderProgram blinnPhongProgram;
 };

@@ -5,6 +5,8 @@
 class PerspectiveCamera
 {
 public:
+    glm::vec3 worldPosition() const { return position; }
+    
     PerspectiveCamera(glm::vec3 position, glm::vec3 viewDir,
                       float focalLength, float imagePlaneWidth);
 
