@@ -1,0 +1,38 @@
+{
+  "scene": {
+    "image": {
+      "width": 1200,
+      "height": 800
+    },
+    "camera": [
+      {
+        "_type": "perspective",
+        "position": [-9.0, 1.6, 6.0],
+        "lookatPoint": [-3.0, 1.55, 0.4],
+        "focalLength": 1.0,
+        "imagePlaneWidth": 1.6
+      }
+    ],
+    "light": [
+      {
+        "_type": "point",
+        "position": [-5.0, 2.45, 2.2]
+      }
+    ],
+    "shader": [
+      {
+        "_name": "hall",
+        "_type": "Lambertian",
+        "diffuse": [0.82, 0.78, 0.70]
+      }
+    ],
+    "shape": [
+      {
+        "_name": "hellerHall",
+        "_type": "mesh",
+        "file": "../renderlib/.inputs/mesh/heller/scan.obj",
+        "shader": { "_ref": "hall" }
+      }
+    ]
+  }
+}
