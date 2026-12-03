@@ -17,6 +17,11 @@ To see the image, do the following:
 2. cmake --build ..\buildVCPkg --config Debug --target glfwExample
 3. ..\buildVCPkg\OpenGL\Debug\glfwExample.exe myRoom.json
 
+# Camera controls
+WASD - forward, backward, left, right
+arrow keys - camera look direction control
+T - fps (in terminal)
+
 
 # OpenGL vs Raytracer Comparison
 In the submitted images, the two rendering types have a few differences, but other than these they were nearly identical. The file itself is called comparison.json.
