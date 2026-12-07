@@ -28,6 +28,7 @@ private:
         glm::mat4 modelMatrix{1.0f};
         glm::mat4 normalMatrix{1.0f};
         MaterialData material;
+        GLuint diffuseTexture = 0;
     };
 
     std::vector<MeshBuffers> meshes;
@@ -52,6 +53,8 @@ private:
         GLint cameraPosition;
         GLint specular;
         GLint phongExp;
+        GLint diffuseMap;
+        GLint useDiffuseMap;
     };
 
     ShaderProgram lambertianProgram;

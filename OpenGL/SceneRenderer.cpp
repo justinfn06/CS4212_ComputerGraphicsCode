@@ -5,6 +5,44 @@
 #include "glm/gtc/type_ptr.hpp"
 #include "SceneParser_JSON.h"
 #include "PerspectiveCamera.h"
+#include "png++/png.hpp"
+
+static GLuint loadTexture(const std::filesystem::path& filename)
+{
+    if (filename.empty()) {
+        return 0;
+    }
+
+    png::image<png::rgb_pixel> image;
+    image.read(filename.string());
+
+    const int width = static_cast<int>(image.get_width());
+    const int height = static_cast<int>(image.get_height());
+    std::vector<float> pixels(static_cast<std::size_t>(width) * height * 3);
+
+    std::size_t index = 0;
+    for (int row = 0; row < height; ++row) {
+        for (int col = 0; col < width; ++col) {
+            const png::rgb_pixel pixel = image[height - 1 - row][col];
+            pixels[index++] = pixel.red / 255.0f;
+            pixels[index++] = pixel.green / 255.0f;
+            pixels[index++] = pixel.blue / 255.0f;
+        }
+    }
+
+    GLuint texture = 0;
+    glGenTextures(1, &texture);
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, width, height,
+                 0, GL_RGB, GL_FLOAT, pixels.data());
+    glBindTexture(GL_TEXTURE_2D, 0);
+
+    return texture;
+}
 
 SceneRenderer::ShaderProgram::ShaderProgram(const char* fragmentFile)
 {
@@ -29,6 +67,8 @@ SceneRenderer::ShaderProgram::ShaderProgram(const char* fragmentFile)
     cameraPosition = shader.createUniform("cameraPosWorld");
     specular = shader.createUniform("specularComponent");
     phongExp = shader.createUniform("phongExponent");
+    diffuseMap = shader.createUniform("diffuseMap");
+    useDiffuseMap = shader.createUniform("useDiffuseMap");
 }
 
 SceneRenderer::ShaderProgram::~ShaderProgram()
@@ -47,10 +87,11 @@ SceneRenderer::SceneRenderer(const SceneData& scene)
 
     for (const MeshData& mesh : scene.meshes) {
         MeshBuffers& buffers = meshes.emplace_back();
-        buffers.vertexCount = static_cast<GLsizei>(mesh.vertices.size() / 6);
+        buffers.vertexCount = static_cast<GLsizei>(mesh.vertices.size() / 8);
         buffers.modelMatrix = mesh.modelMatrix;
         buffers.normalMatrix = glm::transpose(glm::inverse(mesh.modelMatrix));
         buffers.material = mesh.material;
+        buffers.diffuseTexture = loadTexture(mesh.material.diffuseMap);
 
         glGenVertexArrays(1, &buffers.vao);
         glBindVertexArray(buffers.vao);
@@ -60,14 +101,15 @@ SceneRenderer::SceneRenderer(const SceneData& scene)
         glBufferData(GL_ARRAY_BUFFER, mesh.vertices.size() * sizeof(float),
                      mesh.vertices.data(), GL_STATIC_DRAW);
 
-        const GLsizei stride = 6 * sizeof(float);
+        const GLsizei stride = 8 * sizeof(float);
 
         glEnableVertexAttribArray(0);
         glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, nullptr);
 
         glEnableVertexAttribArray(1);
-        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride,
-                              reinterpret_cast<const void*>(3 * sizeof(float)));
+        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, reinterpret_cast<const void*>(3 * sizeof(float)));
+        glEnableVertexAttribArray(2);
+        glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, stride, reinterpret_cast<const void*>(6 * sizeof(float)));
     }
 
     glBindVertexArray(0);
@@ -79,6 +121,7 @@ SceneRenderer::~SceneRenderer()
     for (const MeshBuffers& mesh : meshes) {
         glDeleteVertexArrays(1, &mesh.vao);
         glDeleteBuffers(1, &mesh.vbo);
+        glDeleteTextures(1, &mesh.diffuseTexture);
     }
 }
 
@@ -124,15 +167,17 @@ void SceneRenderer::drawFrame(const PerspectiveCamera& camera,
             activeProgram = &program;
         }
 
-        glUniformMatrix4fv(program.model, 1, GL_FALSE,
-                           glm::value_ptr(mesh.modelMatrix));
-        glUniformMatrix4fv(program.normal, 1, GL_FALSE,
-                           glm::value_ptr(mesh.normalMatrix));
+        glUniformMatrix4fv(program.model, 1, GL_FALSE, glm::value_ptr(mesh.modelMatrix));
+        glUniformMatrix4fv(program.normal, 1, GL_FALSE, glm::value_ptr(mesh.normalMatrix));
         glUniform3fv(program.diffuse, 1, glm::value_ptr(material.diffuse));
 
         if (material.model == ShadingModel::BlinnPhong) {
             glUniform3fv(program.specular, 1, glm::value_ptr(material.specular));
             glUniform1f(program.phongExp, material.phongExp);
+            glActiveTexture(GL_TEXTURE0);
+            glBindTexture(GL_TEXTURE_2D, mesh.diffuseTexture);
+            glUniform1i(program.diffuseMap, 0);
+            glUniform1i(program.useDiffuseMap, mesh.diffuseTexture != 0);
         }
 
         glBindVertexArray(mesh.vao);

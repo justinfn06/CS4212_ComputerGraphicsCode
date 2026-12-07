@@ -10,6 +10,9 @@ uniform mat4 normalMatrix;
 
 uniform vec4 lightPosWorld;
 uniform vec3 cameraPosWorld;
+
+layout(location = 2) in vec2 in_TexCoord;
+out vec2 texCoord;
 out vec3 viewDirWorld;
 
 out vec4 normal;
@@ -19,6 +22,7 @@ void main(void)
 {
     normal = normalize(normalMatrix * vec4(in_Normal, 0.0));
 
+    texCoord = in_TexCoord;
     vec4 vertexWorldPos = modelMatrix * vec4(in_Position, 1.0);
     viewDirWorld = cameraPosWorld - vertexWorldPos.xyz;
     lightDir = normalize(lightPosWorld - vertexWorldPos);

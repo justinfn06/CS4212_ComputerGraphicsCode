@@ -11,7 +11,8 @@ static void recordVertex(std::vector<float>& vertices, const glm::vec3& position
 
     vertices.insert(vertices.end(), {
         position.x, position.y, position.z,
-        normal.x, normal.y, normal.z
+        normal.x, normal.y, normal.z,
+        0.0f, 0.0f
     });
 }
 

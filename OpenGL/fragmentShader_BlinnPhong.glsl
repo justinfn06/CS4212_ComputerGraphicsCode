@@ -8,6 +8,9 @@ uniform float phongExponent;
 in vec3 viewDirWorld;
 in vec4 normal;
 in vec4 lightDir;
+uniform sampler2D diffuseMap;
+uniform bool useDiffuseMap;
+in vec2 texCoord;
 
 void main(void)
 {
@@ -30,7 +33,11 @@ void main(void)
         );
     }
 
-    vec3 diffuseShading = diffuseComponent * diffuseVal;
+    vec3 kd = diffuseComponent;
+    if (useDiffuseMap) {
+        kd = texture(diffuseMap, texCoord).rgb;
+    }
+    vec3 diffuseShading = kd * diffuseVal;
     vec3 specularShading = specularComponent * specularVal;
 
     fragmentColor = vec4(

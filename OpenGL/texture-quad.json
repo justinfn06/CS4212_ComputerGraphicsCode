@@ -1,0 +1,25 @@
+{
+  "scene": {
+    "image": { "width": 900, "height": 700 },
+    "camera": [{
+      "position": [0, 0.25, 4.5],
+      "lookatPoint": [0, 0, 0],
+      "focalLength": 1.0,
+      "imagePlaneWidth": 0.85
+    }],
+    "light": [{ "position": [-1, 1.25, 5] }],
+    "shader": [{
+      "name": "textured",
+      "type": "BlinnPhong",
+      "diffuse": [1, 1, 1],
+      "specular": [0.15, 0.15, 0.15],
+      "phongExp": 32,
+      "diffuseMap": "textureMap.png"
+    }],
+    "shape": [{
+      "type": "mesh",
+      "file": "texture-quad.obj",
+      "shader": { "ref": "textured" }
+    }]
+  }
+}

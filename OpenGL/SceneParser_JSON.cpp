@@ -87,11 +87,13 @@ static glm::mat4 parseTransformData(const json& transformData)
 
 static void addVertex(std::vector<float>& vertices,
                       const glm::vec3& position,
-                      const glm::vec3& normal)
+                      const glm::vec3& normal,
+                      const glm::vec2& uv = glm::vec2(0.0f))
 {
     vertices.insert(vertices.end(), {
         position.x, position.y, position.z,
-        normal.x, normal.y, normal.z
+        normal.x, normal.y, normal.z,
+        uv.x, uv.y
     });
 }
 
@@ -104,7 +106,7 @@ static void loadOBJ(const std::filesystem::path& filename,
         throw std::runtime_error("error " + filename.string());
     }
     const int* indices = model.getIndexBuffer();
-    vertices.reserve(static_cast<std::size_t>(model.getNumberOfIndices()) * 6);
+    vertices.reserve(static_cast<std::size_t>(model.getNumberOfIndices()) * 8);
 
     for (int i = 0; i < model.getNumberOfIndices(); ++i) {
         const ModelOBJ::Vertex& vertex = model.getVertex(indices[i]);
@@ -112,7 +114,8 @@ static void loadOBJ(const std::filesystem::path& filename,
         addVertex(
             vertices,
             glm::vec3(vertex.position[0], vertex.position[1], vertex.position[2]),
-            glm::vec3(vertex.normal[0], vertex.normal[1], vertex.normal[2])
+            glm::vec3(vertex.normal[0], vertex.normal[1], vertex.normal[2]),
+            glm::vec2(vertex.texCoord[0], vertex.texCoord[1])
         );
     }
 }
@@ -163,6 +166,9 @@ SceneData loadScene(const std::filesystem::path& filename)
                 );
 
                 material.phongExp = shader.at("phongExp").get<float>();
+                if (shader.contains("diffuseMap")) {
+                    material.diffuseMap = filename.parent_path() / shader.at("diffuseMap").get<std::string>();
+                }
             }
             else if (type != "Lambertian") {
                 continue;
