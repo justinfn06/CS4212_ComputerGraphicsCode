@@ -18,6 +18,7 @@ struct MaterialData
     glm::vec3 specular{0.0f};
     float phongExp = 1.0f;
     std::filesystem::path diffuseMap;
+    std::filesystem::path specularMap;
 };
 
 struct MeshData

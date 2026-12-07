@@ -169,6 +169,9 @@ SceneData loadScene(const std::filesystem::path& filename)
                 if (shader.contains("diffuseMap")) {
                     material.diffuseMap = filename.parent_path() / shader.at("diffuseMap").get<std::string>();
                 }
+                if (shader.contains("specularMap")) {
+                    material.specularMap = filename.parent_path() / shader.at("specularMap").get<std::string>();
+                }
             }
             else if (type != "Lambertian") {
                 continue;

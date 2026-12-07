@@ -2,26 +2,42 @@
 
 #include <cmath>
 #include <stdexcept>
-
+#include <numbers>
 #include "glm/glm.hpp"
 
-static void recordVertex(std::vector<float>& vertices, const glm::vec3& position)
+static float longitudeU(const glm::vec3& p)
+{
+    return 0.5f + std::atan2(p.x, p.z) / (2.0f * std::numbers::pi_v<float>);
+}
+
+static void recordVertex(std::vector<float>& vertices,
+                         const glm::vec3& position, float referenceU)
 {
     const glm::vec3 normal = glm::normalize(position);
+
+    float u = referenceU;
+    if (std::abs(normal.x) + std::abs(normal.z) > 0.00001f) {
+        u = longitudeU(normal);
+        u += std::round(referenceU - u);
+    }
+
+    const float v = 0.5f + std::asin(glm::clamp(normal.y, -1.0f, 1.0f))
+        / std::numbers::pi_v<float>;
 
     vertices.insert(vertices.end(), {
         position.x, position.y, position.z,
         normal.x, normal.y, normal.z,
-        0.0f, 0.0f
+        u, v
     });
 }
 
 static void subdivide(const glm::vec3& v0, const glm::vec3& v1, const glm::vec3& v2, float radius, int depth, std::vector<float>& vertices)
 {
     if (depth == 0) {
-        recordVertex(vertices, v0);
-        recordVertex(vertices, v1);
-        recordVertex(vertices, v2);
+        const float referenceU = longitudeU(v0 + v1 + v2);
+        recordVertex(vertices, v0, referenceU);
+        recordVertex(vertices, v1, referenceU);
+        recordVertex(vertices, v2, referenceU);
         return;
     }
 

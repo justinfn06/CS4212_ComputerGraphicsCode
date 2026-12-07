@@ -10,6 +10,8 @@ in vec4 normal;
 in vec4 lightDir;
 uniform sampler2D diffuseMap;
 uniform bool useDiffuseMap;
+uniform sampler2D specularMap;
+uniform bool useSpecularMap;
 in vec2 texCoord;
 
 void main(void)
@@ -38,7 +40,11 @@ void main(void)
         kd = texture(diffuseMap, texCoord).rgb;
     }
     vec3 diffuseShading = kd * diffuseVal;
-    vec3 specularShading = specularComponent * specularVal;
+    vec3 ks = specularComponent;
+    if (useSpecularMap) {
+        ks *= texture(specularMap, texCoord).r;
+    }
+    vec3 specularShading = ks * specularVal;
 
     fragmentColor = vec4(
         diffuseShading + specularShading,

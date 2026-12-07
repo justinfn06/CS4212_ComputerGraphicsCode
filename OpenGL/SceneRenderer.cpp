@@ -69,6 +69,8 @@ SceneRenderer::ShaderProgram::ShaderProgram(const char* fragmentFile)
     phongExp = shader.createUniform("phongExponent");
     diffuseMap = shader.createUniform("diffuseMap");
     useDiffuseMap = shader.createUniform("useDiffuseMap");
+    specularMap = shader.createUniform("specularMap");
+    useSpecularMap = shader.createUniform("useSpecularMap");
 }
 
 SceneRenderer::ShaderProgram::~ShaderProgram()
@@ -92,6 +94,7 @@ SceneRenderer::SceneRenderer(const SceneData& scene)
         buffers.normalMatrix = glm::transpose(glm::inverse(mesh.modelMatrix));
         buffers.material = mesh.material;
         buffers.diffuseTexture = loadTexture(mesh.material.diffuseMap);
+        buffers.specularTexture = loadTexture(mesh.material.specularMap);
 
         glGenVertexArrays(1, &buffers.vao);
         glBindVertexArray(buffers.vao);
@@ -122,6 +125,7 @@ SceneRenderer::~SceneRenderer()
         glDeleteVertexArrays(1, &mesh.vao);
         glDeleteBuffers(1, &mesh.vbo);
         glDeleteTextures(1, &mesh.diffuseTexture);
+        glDeleteTextures(1, &mesh.specularTexture);
     }
 }
 
@@ -178,6 +182,11 @@ void SceneRenderer::drawFrame(const PerspectiveCamera& camera,
             glBindTexture(GL_TEXTURE_2D, mesh.diffuseTexture);
             glUniform1i(program.diffuseMap, 0);
             glUniform1i(program.useDiffuseMap, mesh.diffuseTexture != 0);
+            glActiveTexture(GL_TEXTURE1);
+            glBindTexture(GL_TEXTURE_2D, mesh.specularTexture);
+            glUniform1i(program.specularMap, 1);
+            glUniform1i(program.useSpecularMap, mesh.specularTexture != 0);
+            glActiveTexture(GL_TEXTURE0);
         }
 
         glBindVertexArray(mesh.vao);

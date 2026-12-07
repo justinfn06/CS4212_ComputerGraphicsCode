@@ -1,0 +1,27 @@
+{
+  "scene": {
+    "image": { "width": 900, "height": 700 },
+    "camera": [{
+      "position": [0, 0.25, 4.5],
+      "lookatPoint": [0, 0, 0],
+      "focalLength": 1.0,
+      "imagePlaneWidth": 0.85
+    }],
+    "light": [{ "position": [-1.5, 1.5, 4] }],
+    "shader": [{
+      "name": "earth",
+      "type": "BlinnPhong",
+      "diffuse": [1, 1, 1],
+      "specular": [0.75, 0.75, 0.75],
+      "phongExp": 28,
+      "diffuseMap": "earth_daymap_2k.png",
+      "specularMap": "earth_specular_map_2k.png"
+    }],
+    "shape": [{
+      "type": "sphere",
+      "radius": 1,
+      "subdivisions": 5,
+      "shader": { "ref": "earth" }
+    }]
+  }
+}

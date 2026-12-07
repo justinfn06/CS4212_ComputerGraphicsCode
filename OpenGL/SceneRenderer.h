@@ -29,6 +29,7 @@ private:
         glm::mat4 normalMatrix{1.0f};
         MaterialData material;
         GLuint diffuseTexture = 0;
+        GLuint specularTexture = 0;
     };
 
     std::vector<MeshBuffers> meshes;
@@ -55,6 +56,8 @@ private:
         GLint phongExp;
         GLint diffuseMap;
         GLint useDiffuseMap;
+        GLint specularMap;
+        GLint useSpecularMap;
     };
 
     ShaderProgram lambertianProgram;
