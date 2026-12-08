@@ -1,0 +1,29 @@
+{
+  "scene": {
+    "image": { "width": 900, "height": 700 },
+    "camera": [{
+      "position": [-2.0, 1.55, 3.8],
+      "lookatPoint": [0, 0.53, 0],
+      "focalLength": 1.0,
+      "imagePlaneWidth": 0.8
+    }],
+    "light": [{ "position": [-3, 4, 4] }],
+    "shader": [{
+      "name": "maxwell",
+      "type": "BlinnPhong",
+      "diffuse": [1, 1, 1],
+      "specular": [0, 0, 0],
+      "phongExp": 10,
+      "diffuseMap": "maxwell_the_cat/texture_20.png"
+    }],
+    "shape": [{
+      "type": "mesh",
+      "file": "maxwell_the_cat/maxwell_the_cat.obj",
+      "spin": true,
+      "shader": { "ref": "maxwell" },
+      "xform": [
+        { "type": "scale", "amount": [0.00006, 0.00006, 0.00006] }
+      ]
+    }]
+  }
+}
