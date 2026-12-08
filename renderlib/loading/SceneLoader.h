@@ -14,6 +14,7 @@
 #include "model_obj.h"
 #include <algorithm>
 #include <limits>
+#include "../materials/diffuse.h"
 
 class SceneLoader : public ISceneLoader
 {
@@ -58,12 +59,18 @@ public:
 
     void addShader(const ShaderDesc& desc) override
     {
-        if (desc.type == "Lambertian" || desc.type == "Diffuse") {
-            scene.shaders[desc.name] =
-                std::make_unique<Lambertian>(
-                    convert(desc.diffuse.data)
-                );
-        }
+                if (desc.type == "Lambertian") {
+                    scene.shaders[desc.name] =
+                        std::make_unique<Lambertian>(
+                            convert(desc.diffuse.data)
+                        );
+                }
+                else if (desc.type == "Diffuse") {
+                    scene.shaders[desc.name] =
+                        std::make_unique<Diffuse>(
+                            convert(desc.diffuse.data)
+                        );
+                }
         else if (desc.type == "BlinnPhong") {
             scene.shaders[desc.name] =
                 std::make_unique<BlinnPhong>(

@@ -1,0 +1,61 @@
+{
+  "scene": {
+    "image": {
+      "width": 480,
+      "height": 320
+    },
+    "sceneParameters": {
+      "bgColor": [0.8, 0.8, 0.8]
+    },
+    "camera": [
+      {
+        "type": "perspective",
+        "name": "main",
+        "position": [0, 1.5, 3.5],
+        "lookatPoint": [0, 0.65, -2],
+        "focalLength": 1.0,
+        "imagePlaneWidth": 0.85
+      }
+    ],
+    "shader": [
+      {
+        "type": "Diffuse",
+        "name": "red",
+        "diffuse": [0.85, 0.12, 0.08]
+      },
+      {
+        "type": "Diffuse",
+        "name": "blue",
+        "diffuse": [0.08, 0.25, 0.85]
+      },
+      {
+        "type": "Diffuse",
+        "name": "floor",
+        "diffuse": [0.65, 0.65, 0.65]
+      }
+    ],
+    "shape": [
+      {
+        "type": "sphere",
+        "name": "redBall",
+        "center": [-0.85, 0.7, -2],
+        "radius": 0.7,
+        "shader": { "ref": "red" }
+      },
+      {
+        "type": "sphere",
+        "name": "blueBall",
+        "center": [0.85, 0.7, -2],
+        "radius": 0.7,
+        "shader": { "ref": "blue" }
+      },
+      {
+        "type": "sphere",
+        "name": "ground",
+        "center": [0, -100, -2],
+        "radius": 100,
+        "shader": { "ref": "floor" }
+      }
+    ]
+  }
+}
