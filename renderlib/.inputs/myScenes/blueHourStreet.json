@@ -1,8 +1,8 @@
 {
   "scene": {
     "image": {
-            "width": 1200,
-            "height": 900
+            "width": 2400,
+            "height": 1800
         },
     "camera": [
       {
