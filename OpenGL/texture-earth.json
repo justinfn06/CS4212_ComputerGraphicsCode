@@ -19,6 +19,7 @@
     }],
     "shape": [{
       "type": "sphere",
+      "spin": true,
       "radius": 1,
       "subdivisions": 5,
       "shader": { "ref": "earth" }

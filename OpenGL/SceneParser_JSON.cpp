@@ -188,6 +188,7 @@ SceneData loadScene(const std::filesystem::path& filename)
 
     for (const auto& shape : context.at("shape")) {
         MeshData mesh;
+        mesh.spin = shape.value("spin", false);
         const std::string type = shape.value("type", shape.value("_type", ""));
 
         if (shape.contains("xform")) {

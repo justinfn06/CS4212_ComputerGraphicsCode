@@ -1,0 +1,26 @@
+newmtl dingus
+Ns 10.0000
+Ni 1.5000
+d 1.0000
+Tr 0.0000
+Tf 1.0000 1.0000 1.0000
+illum 2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.0000 0.0000 0.0000
+Ke 0.0000 0.0000 0.0000
+map_Ka texture_20.png
+map_Kd texture_20.png
+newmtl whiskers
+Ns 10.0000
+Ni 1.5000
+d 1.0000
+Tr 0.0000
+Tf 1.0000 1.0000 1.0000
+illum 2
+Ka 1 1 1
+Kd 1 1 1
+Ks 0.0000 0.0000 0.0000
+Ke 0.0000 0.0000 0.0000
+map_Ka texture_22.png
+map_Kd texture_22.png

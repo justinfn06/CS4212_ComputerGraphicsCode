@@ -2,6 +2,7 @@
 
 #include <stdexcept>
 
+#include "glm/gtc/matrix_transform.hpp"
 #include "glm/gtc/type_ptr.hpp"
 #include "SceneParser_JSON.h"
 #include "PerspectiveCamera.h"
@@ -93,6 +94,7 @@ SceneRenderer::SceneRenderer(const SceneData& scene)
         buffers.modelMatrix = mesh.modelMatrix;
         buffers.normalMatrix = glm::transpose(glm::inverse(mesh.modelMatrix));
         buffers.material = mesh.material;
+        buffers.spin = mesh.spin;
         buffers.diffuseTexture = loadTexture(mesh.material.diffuseMap);
         buffers.specularTexture = loadTexture(mesh.material.specularMap);
 
@@ -130,7 +132,7 @@ SceneRenderer::~SceneRenderer()
 }
 
 void SceneRenderer::drawFrame(const PerspectiveCamera& camera,
-                              int width, int height)
+                              int width, int height, float spinAngleDegrees)
 {
     if (width <= 0 || height <= 0) {
         return;
@@ -171,8 +173,16 @@ void SceneRenderer::drawFrame(const PerspectiveCamera& camera,
             activeProgram = &program;
         }
 
-        glUniformMatrix4fv(program.model, 1, GL_FALSE, glm::value_ptr(mesh.modelMatrix));
-        glUniformMatrix4fv(program.normal, 1, GL_FALSE, glm::value_ptr(mesh.normalMatrix));
+        glm::mat4 modelMatrix = mesh.modelMatrix;
+        glm::mat4 normalMatrix = mesh.normalMatrix;
+        if (mesh.spin) {
+            modelMatrix = glm::rotate(modelMatrix, glm::radians(spinAngleDegrees),
+                                      glm::vec3(0.0f, 1.0f, 0.0f));
+            normalMatrix = glm::transpose(glm::inverse(modelMatrix));
+        }
+
+        glUniformMatrix4fv(program.model, 1, GL_FALSE, glm::value_ptr(modelMatrix));
+        glUniformMatrix4fv(program.normal, 1, GL_FALSE, glm::value_ptr(normalMatrix));
         glUniform3fv(program.diffuse, 1, glm::value_ptr(material.diffuse));
 
         if (material.model == ShadingModel::BlinnPhong) {

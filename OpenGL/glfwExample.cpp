@@ -25,6 +25,9 @@ int main(int argc, char* argv[])
 
         GLFWwindow* handle = window.get();
 
+        bool spinning = false;
+        bool spinKeyWasDown = false;
+        float spinAngleDegrees = 0.0f;
         double previousFrameTime = glfwGetTime();
 
         while (!glfwWindowShouldClose(handle)) {
@@ -32,9 +35,19 @@ int main(int argc, char* argv[])
             const float deltaTime = static_cast<float>(frameStart - previousFrameTime);
             previousFrameTime = frameStart;
 
+            const bool spinKeyDown = glfwGetKey(handle, GLFW_KEY_R) == GLFW_PRESS;
+            if (spinKeyDown && !spinKeyWasDown) {
+                spinning = !spinning;
+            }
+            spinKeyWasDown = spinKeyDown;
+
+            if (spinning) {
+                spinAngleDegrees += 600.0f * deltaTime;
+            }
+
             int width, height;
             glfwGetFramebufferSize(handle, &width, &height);
-            renderer.drawFrame(camera, width, height);
+            renderer.drawFrame(camera, width, height, spinAngleDegrees);
 
             glfwSwapBuffers(handle);
             glfwPollEvents();

@@ -17,7 +17,8 @@ public:
     SceneRenderer(const SceneRenderer&) = delete;
     SceneRenderer& operator=(const SceneRenderer&) = delete;
 
-    void drawFrame(const PerspectiveCamera& camera, int width, int height);
+    void drawFrame(const PerspectiveCamera& camera, int width, int height,
+                   float spinAngleDegrees);
 
 private:
     struct MeshBuffers
@@ -30,6 +31,7 @@ private:
         MaterialData material;
         GLuint diffuseTexture = 0;
         GLuint specularTexture = 0;
+        bool spin = false;
     };
 
     std::vector<MeshBuffers> meshes;

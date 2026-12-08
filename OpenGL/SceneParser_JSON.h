@@ -26,6 +26,7 @@ struct MeshData
     std::vector<float> vertices;
     glm::mat4 modelMatrix{1.0f};
     MaterialData material;
+    bool spin = false;
 };
 
 struct SceneData
