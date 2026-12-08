@@ -2,6 +2,7 @@
 
 #include "shader.h"
 
+// this shader returns the same color no matter what
 class ConstantColor : public Shader
 {
 public:

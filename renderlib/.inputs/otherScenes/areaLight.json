@@ -1,5 +1,8 @@
 {
     "scene": {
+	"sceneParameters": {
+	    "bgColor": "0.5 0.5 0.5"
+	},
 	"camera": [{
 	    "position": "0 3.0 6.0",
 	    "viewDir": "0.0 -1.0 -3.0",
@@ -35,10 +38,21 @@
 		"shader": {
 		    "_ref": "greyMat"
 		},
-		"minPt": "-50.0 -0.5 -50.0",
-		"maxPt": "50.0 0.0 50.0",
-		"_name": "ground",
-		"_type": "box"
+		"v0": "-50.0 0.0 -50.0",
+		"v1": "-50.0 0.0 50.0",
+		"v2": "50.0 0.0 50.0",
+		"_name": "ground1",
+		"_type": "triangle"
+	    },
+	    {
+		"shader": {
+		    "_ref": "greyMat"
+		},
+		"v0": "-50.0 0.0 -50.0",
+		"v1": "50.0 0.0 50.0",
+		"v2": "50.0 0.0 -50.0",
+		"_name": "ground2",
+		"_type": "triangle"
 	    },
 	    {
 		"shader": {
@@ -49,7 +63,6 @@
 		"_name": "s1",
 		"_type": "sphere"
 	    }
-	],
-	"_bgColor": "0.5 0.5 0.5"
+	]
     }
 }

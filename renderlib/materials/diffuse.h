@@ -17,11 +17,16 @@ public:
         int depth
     ) override
     {
+        
         vec3 normal = h.normal;
+        // ensure the normal is facing the right direction
         if (dot(normal, h.viewDir) < 0.0) {
             normal = -normal;
         }
 
+        // this uses pi. the simple reaosn for this is that diffuse uses cosine to determine how much light is reflected.
+        // the cosine is the dot product of the normal and the light direction. the pi is used to normalize the cosine value to the range 0 to 1.
+        // the reason for this is because the reflection of the light is similar to the area of a circle, which is pi * r^2. Since the radius is 1, the area is pi.
         constexpr double pi = 3.14159265358979323846;
         vec3 directLight;
         for (const auto& light : lights) {
@@ -38,7 +43,6 @@ public:
             lengthSquared = sample.length_squared();
         } while (lengthSquared <= 1e-12 || lengthSquared >= 1.0);
 
-        // Adding a random unit vector to the normal favors near-normal bounces.
         vec3 direction = normal + unit_vector(sample);
         if (direction.length_squared() <= 1e-12) {
             direction = normal;
