@@ -351,8 +351,8 @@
       },
       {
         "_name": "lampGlow",
-        "_type": "Emitter",
-        "emission": [
+        "_type": "ConstantColor",
+        "color": [
           1.0,
           0.76,
           0.37
@@ -360,8 +360,8 @@
       },
       {
         "_name": "duskSky",
-        "_type": "Emitter",
-        "emission": [
+        "_type": "ConstantColor",
+        "color": [
           0.075,
           0.095,
           0.18

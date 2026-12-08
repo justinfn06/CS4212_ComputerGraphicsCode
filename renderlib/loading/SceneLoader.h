@@ -89,10 +89,10 @@ public:
             scene.shaders[desc.name] =
                 std::make_unique<Normal>();
         }
-        else if (desc.type == "ConstantColor" || desc.type == "Emitter") {
+        else if (desc.type == "ConstantColor") {
             scene.shaders[desc.name] =
                 std::make_unique<ConstantColor>(
-                    convert(desc.emission.data)
+                    convert(desc.color.data)
                 );
         }
     }

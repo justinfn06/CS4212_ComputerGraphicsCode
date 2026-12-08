@@ -257,8 +257,8 @@ void SceneParser_JSON::parseShader(const json &shader) {
     shaderDesc.diffuse = extractShaderProperty(shader, "diffuse");
   }
 
-  else if (shaderDesc.type == "Emitter") {
-    shaderDesc.emission = extractShaderProperty(shader, "emission");
+  else if (shaderDesc.type == "ConstantColor") {
+    shaderDesc.color = extractShaderProperty(shader, "color");
   }
 
   loader->addShader(shaderDesc);

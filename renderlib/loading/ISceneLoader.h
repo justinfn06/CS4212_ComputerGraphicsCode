@@ -39,7 +39,7 @@ public:
     ShaderProperty diffuse;
     ShaderProperty specular;
     ShaderProperty normal;
-    ShaderProperty emission;
+    ShaderProperty color;
     float phongExp = 1.0f;
     float mirrorCoef = 0.0f;
     float roughness = 0.0f;
