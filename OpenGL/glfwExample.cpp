@@ -42,7 +42,7 @@ int main(int argc, char* argv[])
             spinKeyWasDown = spinKeyDown;
 
             if (spinning) {
-                spinAngleDegrees += 600.0f * deltaTime;
+                spinAngleDegrees += 8000.0f * deltaTime;
             }
 
             int width, height;
