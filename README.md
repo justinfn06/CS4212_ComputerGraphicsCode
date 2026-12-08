@@ -14,6 +14,11 @@ To see the image, do the following:
 6. or if on linux: ./src/mainCode ../renderlib/.inputs/otherScenes/spheres_1K.json ./spheres_1K.png
 7. Output image is named "rendered_scene.png" in "buildVCPkg"
 
+# Running on linux akka
+1. cd buildVCPkg
+2. cmake --build . --config Release --target mainCode
+3. ./src/mainCode ../renderlib/.inputs/myScenes/blueHourStreetDiffuse.json output.png
+4. scp "nel13942@akka:graphics/CS4212_ComputerGraphicsCode/buildVCPkg/output.png" "$env:USERPROFILE\Downloads\output.png"
 
 # OLD README
 
