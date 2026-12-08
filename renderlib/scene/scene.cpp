@@ -1,16 +1,17 @@
 #include "scene.h"
 #include "../geometry/BoundingVolumeNode.h"
 
+#include <cmath>
 #include <limits>
 
 bool Scene::isShadowed(
     const point3& point,
-    const PointLight& light
+    const point3& lightPosition
 ) const
 {
     constexpr float epsilon = 0.001f;
 
-    ray shadowRay(point, light.position - point);
+    ray shadowRay(point, lightPosition - point);
 
     float tMax = 1.0f;
     HitStruct shadowHit;
@@ -56,13 +57,31 @@ color Scene::computeRayColor(const ray& r, int depth) const
             continue;
         }
 
-        if (isShadowed(hit.point, light)) {
+        if (isShadowed(hit.point, light.position)) {
             continue;
         }
 
         visibleLights.push_back(
             LightSample{unit_vector(toLight), light.intensity}
         );
+    }
+
+    for (const auto& light : areaLights) {
+        const point3 samplePosition = light.samplePosition();
+        const vec3 toLight = samplePosition - hit.point;
+        const double distanceSquared = toLight.length_squared();
+        if (distanceSquared <= 1e-12) {
+            continue;
+        }
+
+        const vec3 direction = toLight / std::sqrt(distanceSquared);
+        const double lightCosine = dot(light.normal, -direction);
+        if (lightCosine <= 0.0 || isShadowed(hit.point, samplePosition)) {
+            continue;
+        }
+
+        const double weight = light.area * lightCosine / distanceSquared;
+        visibleLights.push_back({direction, light.intensity * weight, true});
     }
 
     return hit.shape->shade(

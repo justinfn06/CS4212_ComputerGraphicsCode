@@ -163,8 +163,8 @@ public:
         }
     }
 
-    void addAreaLight(const vec&, const vec&, const vec&, float, float) override {
-        throw std::runtime_error("Area light not supported.");
+    void addAreaLight(const vec& position, const vec& intensity, const vec& normal, float width, float length) override {
+        scene.areaLights.emplace_back(convert(position), convert(intensity), convert(normal), width, length);
     }
 
     void addTexture(const std::string&, const std::string&, const std::string&) override {

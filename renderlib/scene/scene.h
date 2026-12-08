@@ -7,6 +7,7 @@
 #include "../geometry/shape.h"
 #include "../cameras/perspectiveCamera.h"
 #include "../lighting/pointLight.h"
+#include "../lighting/areaLight.h"
 #include "../materials/shader.h"
 #include "../math/color.h"
 
@@ -19,6 +20,7 @@ struct Scene
 
     std::vector<std::shared_ptr<Shape>> shapes;
     std::vector<PointLight> lights;
+    std::vector<AreaLight> areaLights;
     
     std::shared_ptr<Shape> bvhRoot;
 
@@ -28,7 +30,7 @@ struct Scene
 
     bool isShadowed(
         const point3& point,
-        const PointLight& light
+        const point3& lightPosition
     ) const;
 
     color computeRayColor(

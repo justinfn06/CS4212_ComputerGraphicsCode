@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include "../scene/scene.h"
 #include "shader.h"
 
@@ -11,7 +12,7 @@ public:
 
     vec3 rayColor(
         const HitStruct& h,
-        const std::vector<LightSample>&,
+        const std::vector<LightSample>& lights,
         const Scene& scene,
         int depth
     ) override
@@ -19,6 +20,15 @@ public:
         vec3 normal = h.normal;
         if (dot(normal, h.viewDir) < 0.0) {
             normal = -normal;
+        }
+
+        constexpr double pi = 3.14159265358979323846;
+        vec3 directLight;
+        for (const auto& light : lights) {
+            if (light.fromAreaLight) {
+                const double cosine = std::max(0.0, dot(normal, light.direction));
+                directLight += light.intensity * (cosine / pi);
+            }
         }
 
         vec3 sample;
@@ -35,7 +45,7 @@ public:
         }
 
         const ray scatteredRay(h.point, unit_vector(direction));
-        return albedo * scene.computeRayColor(scatteredRay, depth);
+        return albedo * (directLight + scene.computeRayColor(scatteredRay, depth));
     }
 
 private:

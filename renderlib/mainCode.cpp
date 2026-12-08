@@ -71,7 +71,7 @@ int main(int argc, char* argv[]) {
     std::cout
         << "Loaded " << scene.shapes.size() << " shapes, "
         << scene.shaders.size() << " shaders, and "
-        << scene.lights.size() << " lights.\n";
+        << scene.lights.size() + scene.areaLights.size() << " lights.\n";
 
     Framebuffer fb(width, height);
     PerspectiveCamera& cam = *scene.camera;
@@ -80,7 +80,7 @@ int main(int argc, char* argv[]) {
 
     // divide each pixel into grid: samplesPerAxis x samplesPerAxis
     // this is used for antialiasing
-    const int samplesPerAxis = 10;
+    const int samplesPerAxis = 30;
     const int samplesPerPixel = samplesPerAxis * samplesPerAxis;
     const double pixelSamplesScale = 1.0 / samplesPerPixel;
 
