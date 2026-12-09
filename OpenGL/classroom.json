@@ -1,0 +1,43 @@
+{
+  "scene": {
+    "image": {
+      "width": 1000,
+      "height": 750
+    },
+    "camera": [
+      {
+        "_name": "main",
+        "_type": "perspective",
+        "position": [-7.43453, 0.12, 2.08946],
+        "lookatPoint": [1.13431, -0.05, 0.8907],
+        "focalLength": 1.0,
+        "imagePlaneWidth": 1.68
+      }
+    ],
+    "light": [
+      {
+        "_type": "point",
+        "position": [-1.28251, 0.1, 1.01355],
+        "intensity": [1.0, 1.0, 1.0]
+      }
+    ],
+    "shader": [
+      {
+        "_name": "room",
+        "_type": "BlinnPhong",
+        "diffuse": [1.0, 1.0, 1.0],
+        "specular": [0.0, 0.0, 0.0],
+        "phongExp": 32.0,
+        "diffuseMap": "rebuilt_classroom_v2/classroom_atlas.png"
+      }
+    ],
+    "shape": [
+      {
+        "_name": "classroom",
+        "_type": "mesh",
+        "file": "rebuilt_classroom_v2/classroom_rebuilt.obj",
+        "shader": { "_ref": "room" }
+      }
+    ]
+  }
+}
