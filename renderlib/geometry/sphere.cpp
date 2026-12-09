@@ -26,6 +26,7 @@ bool Sphere::intersect(const ray& r, float t_min, float& t_max, HitStruct& hit) 
         hit.normal = unit_vector(hit.point - center);
         hit.viewDir = unit_vector(-r.direction());
         hit.shape = this;
+        hit.uv = {};
         return true;
     }
 
@@ -36,6 +37,7 @@ bool Sphere::intersect(const ray& r, float t_min, float& t_max, HitStruct& hit) 
         hit.normal = unit_vector(hit.point - center);
         hit.viewDir = unit_vector(-r.direction());
         hit.shape = this;
+        hit.uv = {};
         return true;
     }
 

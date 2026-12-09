@@ -1,0 +1,8 @@
+newmtl classroom_atlas
+Ka 0.22 0.22 0.22
+Kd 1 1 1
+Ks 0 0 0
+Ns 1
+illum 1
+d 1
+map_Kd classroom_atlas.png

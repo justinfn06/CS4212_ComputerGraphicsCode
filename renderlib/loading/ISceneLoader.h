@@ -3,6 +3,8 @@
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/string_cast.hpp>
 
+#include <array>
+#include <optional>
 #include <string>
 
 class ISceneLoader {
@@ -21,6 +23,7 @@ public:
 
   struct SceneParams {
     vec bgColor = {0.0f, 0.0f, 0.0f};
+    int areaLightSamples = 0;
     ;
     std::string envMapFile = "";
   };
@@ -40,6 +43,8 @@ public:
     ShaderProperty specular;
     ShaderProperty normal;
     ShaderProperty color;
+    float ambient = 0.0f;
+    std::optional<std::array<double, 4>> unlitUvBounds;
     float phongExp = 1.0f;
     float mirrorCoef = 0.0f;
     float roughness = 0.0f;

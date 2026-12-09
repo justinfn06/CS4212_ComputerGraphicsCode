@@ -1,0 +1,71 @@
+{
+  "scene": {
+    "image": {
+      "width": 800,
+      "height": 600
+    },
+    "sceneParameters": {
+      "areaLightSamples": 1
+    },
+    "camera": [
+      {
+        "name": "main",
+        "type": "perspective",
+        "position": [-0.858166, 0.027381, 0.143246],
+        "lookatPoint": [0.360240, 0.003208, -0.027206],
+        "focalLength": 1.0,
+        "imagePlaneWidth": 1.68
+      }
+    ],
+    "light": [
+      { "type": "area", "position": [0.78054, 0.190, -0.27831], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.61043, 0.190, -0.29155], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.44032, 0.190, -0.30479], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.2702, 0.190, -0.31803], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.10009, 0.190, -0.33127], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.07003, 0.190, -0.34451], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.24014, 0.190, -0.35774], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.41025, 0.190, -0.37098], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.58037, 0.190, -0.38422], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.75407, 0.190, 0.06192], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.41384, 0.190, 0.03544], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.07361, 0.190, 0.00896], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.26662, 0.190, -0.01752], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.60684, 0.190, -0.04399], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.72759, 0.190, 0.40214], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.55748, 0.190, 0.38891], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.38736, 0.190, 0.37567], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.21725, 0.190, 0.36243], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [0.04713, 0.190, 0.34919], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.12298, 0.190, 0.33595], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.29309, 0.190, 0.32271], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.46321, 0.190, 0.30947], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.63332, 0.190, 0.29623], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] },
+      { "type": "area", "position": [-0.80344, 0.190, 0.28299], "normal": [0, -1, 0], "width": 0.076, "length": 0.161, "intensity": [1.75, 1.71, 1.65] }
+    ],
+    "texture": [
+      {
+        "name": "classroomAtlas",
+        "type": "image",
+        "sourcefile": "../renderlib/.inputs/mesh/mwah 177/classroom_material_study/classroom_atlas.png"
+      }
+    ],
+    "shader": [
+      {
+        "name": "classroomMaterial",
+        "type": "Lambertian",
+        "diffuse": { "tex": "classroomAtlas" },
+        "ambient": 0.48,
+        "unlitUvBounds": [0.788, 0.791, 0.843, 0.855]
+      }
+    ],
+    "shape": [
+      {
+        "name": "classroom",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/classroom_material_study/classroom_rebuilt.obj",
+        "shader": { "ref": "classroomMaterial" }
+      }
+    ]
+  }
+}

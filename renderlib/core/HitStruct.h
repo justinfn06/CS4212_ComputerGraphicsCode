@@ -10,4 +10,5 @@ struct HitStruct
     vec3 normal;
     vec3 viewDir;
     const Shape* shape = nullptr;
+    vec3 uv;
 };

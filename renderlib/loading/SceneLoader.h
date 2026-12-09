@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdexcept>
+#include <unordered_map>
 
 #include "ISceneLoader.h"
 #include "../scene/scene.h"
@@ -20,9 +21,21 @@ class SceneLoader : public ISceneLoader
 {
     Scene& scene;
     int width, height;
+    std::unordered_map<std::string, std::shared_ptr<const ImageTexture>> textures;
 
     static vec3 convert(const vec& v) {
         return vec3(v.x, v.y, v.z);
+    }
+
+    std::shared_ptr<const ImageTexture> findTexture(const ShaderProperty& property) const {
+        if (!property.hasTexture) {
+            return {};
+        }
+        const auto found = textures.find(property.textureName);
+        if (found == textures.end()) {
+            throw std::runtime_error("Unknown texture: " + property.textureName);
+        }
+        return found->second;
     }
 
 public:
@@ -36,6 +49,7 @@ public:
 
     void setSceneParams(const SceneParams& params) override {
         scene.backgroundColor = convert(params.bgColor);
+        scene.areaLightSamples = params.areaLightSamples;
     }
 
     void addCamera(const std::string&, const std::string& type, const vec& position, const vec& viewDir, float focalLength, float imagePlaneWidth) override
@@ -62,7 +76,8 @@ public:
                 if (desc.type == "Lambertian") {
                     scene.shaders[desc.name] =
                         std::make_unique<Lambertian>(
-                            convert(desc.diffuse.data)
+                            convert(desc.diffuse.data), findTexture(desc.diffuse),
+                            desc.ambient, desc.unlitUvBounds
                         );
                 }
                 else if (desc.type == "Diffuse") {
@@ -92,7 +107,7 @@ public:
         else if (desc.type == "ConstantColor") {
             scene.shaders[desc.name] =
                 std::make_unique<ConstantColor>(
-                    convert(desc.color.data)
+                    convert(desc.color.data), findTexture(desc.color)
                 );
         }
     }
@@ -109,6 +124,9 @@ public:
         }
         else if (desc.type == "mesh") {
             ModelOBJ model;
+            if (!model.import(desc.meshFilePath.c_str()) || model.getNumberOfIndices() == 0) {
+                throw std::runtime_error("Could not load mesh: " + desc.meshFilePath);
+            }
 
             const int count = model.getNumberOfIndices();
 
@@ -117,6 +135,10 @@ public:
             auto position = [&](int index) {
                 const auto& p = model.getVertex(index).position;
                 return vec3(p[0], p[1], p[2]);
+            };
+            auto uv = [&](int index) {
+                const auto& coords = model.getVertex(index).texCoord;
+                return vec3(coords[0], coords[1], 0.0);
             };
 
             // 
@@ -153,7 +175,9 @@ public:
                     continue;
 
                 // create triangle and add it to the scene
-                scene.shapes.push_back(std::make_shared<Triangle>(a, b, c, shader));
+                scene.shapes.push_back(std::make_shared<Triangle>(
+                    a, b, c, shader, uv(indices[i]), uv(indices[i + 1]), uv(indices[i + 2])
+                ));
             }
         }
         else {
@@ -167,7 +191,11 @@ public:
         scene.areaLights.emplace_back(convert(position), convert(intensity), convert(normal), width, length);
     }
 
-    void addTexture(const std::string&, const std::string&, const std::string&) override {
-        throw std::runtime_error("Textures not supported.");
+    void addTexture(const std::string& type, const std::string& name,
+                    const std::string& sourceFile) override {
+        if (type != "image") {
+            throw std::runtime_error("Unsupported texture: " + type);
+        }
+        textures[name] = std::make_shared<ImageTexture>(sourceFile);
     }
 };

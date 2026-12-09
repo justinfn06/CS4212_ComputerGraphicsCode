@@ -1,24 +1,28 @@
 #pragma once
 
+#include <memory>
+
+#include "imageTexture.h"
 #include "shader.h"
 
-// this shader returns the same color no matter what
+// Returns the base color without applying scene lighting.
 class ConstantColor : public Shader
 {
 public:
-    explicit ConstantColor(vec3 value)
-        : value(value) {}
+    explicit ConstantColor(vec3 value, std::shared_ptr<const ImageTexture> texture = {})
+        : value(value), texture(texture) {}
 
     vec3 rayColor(
-        const HitStruct&,
+        const HitStruct& hit,
         const std::vector<LightSample>&,
         const Scene&,
         int
     ) override
     {
-        return value;
+        return texture ? value * texture->sample(hit.uv) : value;
     }
 
 private:
     vec3 value;
+    std::shared_ptr<const ImageTexture> texture;
 };

@@ -66,7 +66,17 @@ color Scene::computeRayColor(const ray& r, int depth) const
         );
     }
 
-    for (const auto& light : areaLights) {
+    const auto lightCount = areaLights.size();
+    const bool sampleSubset = areaLightSamples > 0 &&
+        static_cast<std::size_t>(areaLightSamples) < lightCount;
+    const auto sampleCount = sampleSubset ? static_cast<std::size_t>(areaLightSamples) : lightCount;
+    // Scale uniformly selected lights to estimate the contribution of the full set.
+    const double sampleWeight = sampleSubset ? static_cast<double>(lightCount) / sampleCount : 1.0;
+    for (std::size_t i = 0; i < sampleCount; ++i) {
+        const auto index = sampleSubset
+            ? std::min(static_cast<std::size_t>(random_double(0.0, lightCount)), lightCount - 1)
+            : i;
+        const auto& light = areaLights[index];
         const point3 samplePosition = light.samplePosition();
         const vec3 toLight = samplePosition - hit.point;
         const double distanceSquared = toLight.length_squared();
@@ -80,7 +90,7 @@ color Scene::computeRayColor(const ray& r, int depth) const
             continue;
         }
 
-        const double weight = light.area * lightCosine / distanceSquared;
+        const double weight = sampleWeight * light.area * lightCosine / distanceSquared;
         visibleLights.push_back({direction, light.intensity * weight, true});
     }
 

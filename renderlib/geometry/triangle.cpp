@@ -23,6 +23,9 @@ bool Triangle::intersect(const ray &r, float t_min, float &t_max, HitStruct &hit
   double dh_eg = d * h - e * g;
 
   double M = a * ei_hf + b * gf_id + c * dh_eg;
+  if (M == 0.0) {
+    return false;
+  }
 
   double t = -1.0, gamma = -1.0, beta = -1.0;
 
@@ -51,6 +54,7 @@ bool Triangle::intersect(const ray &r, float t_min, float &t_max, HitStruct &hit
   hit.shape = this;
   hit.normal = unit_vector(cross(vertex_b - vertex_a, vertex_c - vertex_a));
   hit.viewDir = unit_vector(-r.direction());
+  hit.uv = (1.0 - beta - gamma) * uvA + beta * uvB + gamma * uvC;
 
   return true;
 }

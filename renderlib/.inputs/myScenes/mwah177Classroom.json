@@ -1,0 +1,40 @@
+{
+  "scene": {
+    "image": {
+      "width": 800,
+      "height": 600
+    },
+    "camera": [
+      {
+        "name": "main",
+        "type": "perspective",
+        "position": [-0.858166, 0.027381, 0.143246],
+        "lookatPoint": [0.360240, 0.003208, -0.027206],
+        "focalLength": 1.0,
+        "imagePlaneWidth": 1.68
+      }
+    ],
+    "texture": [
+      {
+        "name": "classroomAtlas",
+        "type": "image",
+        "sourcefile": "../renderlib/.inputs/mesh/mwah 177/classroom_material_study/classroom_atlas.png"
+      }
+    ],
+    "shader": [
+      {
+        "name": "classroomMaterial",
+        "type": "ConstantColor",
+        "color": { "tex": "classroomAtlas" }
+      }
+    ],
+    "shape": [
+      {
+        "name": "classroom",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/classroom_material_study/classroom_rebuilt.obj",
+        "shader": { "ref": "classroomMaterial" }
+      }
+    ]
+  }
+}

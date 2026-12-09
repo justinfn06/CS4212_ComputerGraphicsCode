@@ -21,6 +21,7 @@ struct Scene
     std::vector<std::shared_ptr<Shape>> shapes;
     std::vector<PointLight> lights;
     std::vector<AreaLight> areaLights;
+    int areaLightSamples = 0;
     
     std::shared_ptr<Shape> bvhRoot;
 

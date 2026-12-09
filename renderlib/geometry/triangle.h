@@ -8,11 +8,13 @@ class Triangle : public Shape
 {
 public:
     Triangle(const vec3& a, const vec3& b, const vec3& c,
-         Shader& shader)
+         Shader& shader, const vec3& uvA = {}, const vec3& uvB = {},
+         const vec3& uvC = {})
     : Shape(shader),
       vertex_a(a),
       vertex_b(b),
       vertex_c(c),
+      uvA(uvA), uvB(uvB), uvC(uvC),
       color(vec3(1, 1, 1))
 {
 }
@@ -48,5 +50,6 @@ public:
     }
 private:
     vec3 vertex_a, vertex_b, vertex_c;
+    vec3 uvA, uvB, uvC;
     vec3 color;
 };

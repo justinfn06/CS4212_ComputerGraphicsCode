@@ -72,6 +72,7 @@ void SceneParser_JSON::parseJSONData(const json &json_data) {
     ISceneLoader::SceneParams sParams;
     sParams.bgColor =
         sceneParam.value("bgColor", ISceneLoader::vec{0.0f, 0.0f, 0.0f});
+    sParams.areaLightSamples = sceneParam.value("areaLightSamples", 0);
     sParams.envMapFile = sceneParam.value("envMapVertCross", "");
     loader->setSceneParams(sParams);
   }
@@ -102,6 +103,14 @@ void SceneParser_JSON::parseJSONData(const json &json_data) {
     }
   }
 
+  // Textures must be loaded before shaders resolve their references.
+  if (json_context.contains("texture")) {
+    loader->reserveTextures(json_context["texture"].size());
+    for (auto &texture : json_context["texture"]) {
+      parseTexture(texture);
+    }
+  }
+
   // Shaders
   if (json_context.contains("shader")) {
     loader->reserveShaders(json_context["shader"].size());
@@ -115,14 +124,6 @@ void SceneParser_JSON::parseJSONData(const json &json_data) {
     loader->reserveShapes(json_context["shape"].size());
     for (auto &shape : json_context["shape"]) {
       parseShape(shape);
-    }
-  }
-
-  // Textures
-  if (json_context.contains("texture")) {
-    loader->reserveTextures(json_context["texture"].size());
-    for (auto &texture : json_context["texture"]) {
-      parseTexture(texture);
     }
   }
 }
@@ -218,6 +219,12 @@ void SceneParser_JSON::parseShader(const json &shader) {
 
   if (shaderDesc.type == "Lambertian" || shaderDesc.type == "Diffuse") {
     shaderDesc.diffuse = extractShaderProperty(shader, "diffuse");
+    if (shaderDesc.type == "Lambertian") {
+      shaderDesc.ambient = shader.value("ambient", 0.0f);
+      if (shader.contains("unlitUvBounds")) {
+        shaderDesc.unlitUvBounds = shader.at("unlitUvBounds").get<std::array<double, 4>>();
+      }
+    }
   }
 
   else if (shaderDesc.type == "BlinnPhong" || shaderDesc.type == "Phong") {
