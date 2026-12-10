@@ -1,14 +1,16 @@
 #pragma once
 
 #include <algorithm>
+#include <memory>
 #include "../scene/scene.h"
+#include "imageTexture.h"
 #include "shader.h"
 
 class Diffuse : public Shader
 {
 public:
-    explicit Diffuse(vec3 diffuseColor)
-        : albedo(diffuseColor) {}
+    explicit Diffuse(vec3 diffuseColor, std::shared_ptr<const ImageTexture> texture = {})
+        : albedo(diffuseColor), texture(texture) {}
 
     vec3 rayColor(
         const HitStruct& h,
@@ -49,9 +51,11 @@ public:
         }
 
         const ray scatteredRay(h.point, unit_vector(direction));
-        return albedo * (directLight + scene.computeRayColor(scatteredRay, depth));
+        const vec3 surfaceColor = texture ? albedo * texture->sample(h.uv) : albedo;
+        return surfaceColor * (directLight + scene.computeRayColor(scatteredRay, depth));
     }
 
 private:
     vec3 albedo;
+    std::shared_ptr<const ImageTexture> texture;
 };

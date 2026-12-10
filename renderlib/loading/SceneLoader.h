@@ -83,7 +83,7 @@ public:
                 else if (desc.type == "Diffuse") {
                     scene.shaders[desc.name] =
                         std::make_unique<Diffuse>(
-                            convert(desc.diffuse.data)
+                            convert(desc.diffuse.data), findTexture(desc.diffuse)
                         );
                 }
         else if (desc.type == "BlinnPhong") {
@@ -91,7 +91,8 @@ public:
                 std::make_unique<BlinnPhong>(
                     convert(desc.diffuse.data),
                     convert(desc.specular.data),
-                    desc.phongExp
+                    desc.phongExp,
+                    findTexture(desc.diffuse)
                 );
         }
         else if (desc.type == "Mirror") {

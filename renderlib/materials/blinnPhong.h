@@ -1,15 +1,19 @@
 #pragma once
 #include <algorithm>
 #include <cmath>
+#include <memory>
+#include "imageTexture.h"
 #include "shader.h"
 
 class BlinnPhong : public Shader
 {
 public:
-    BlinnPhong(vec3 diffuseColor, vec3 specularColor, double exponent)
+    BlinnPhong(vec3 diffuseColor, vec3 specularColor, double exponent,
+               std::shared_ptr<const ImageTexture> texture = {})
         : kd(diffuseColor),
           ks(specularColor),
-          phongExp(exponent) {}
+          phongExp(exponent),
+          texture(texture) {}
 
     vec3 rayColor(
         const HitStruct& h,
@@ -18,6 +22,7 @@ public:
         int
     ) override
     {
+        const vec3 albedo = texture ? kd * texture->sample(h.uv) : kd;
         vec3 result(0, 0, 0);
 
         for (const auto& light : lights) {
@@ -28,7 +33,7 @@ public:
                 continue;
             }
 
-            vec3 diffuse = kd * nDotL;
+            vec3 diffuse = albedo * nDotL;
             vec3 specular(0, 0, 0);
 
             vec3 halfSum = light.direction + h.viewDir;
@@ -51,4 +56,5 @@ private:
     vec3 kd;
     vec3 ks;
     double phongExp;
+    std::shared_ptr<const ImageTexture> texture;
 };
