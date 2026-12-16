@@ -21,7 +21,7 @@
           -0.06592283501013266,
           0.002386451236227124
         ],
-        "focalLength": 1.0,
+        "focalLength": 1,
         "imagePlaneWidth": 3.1241964872380747,
         "up": [
           -0.09337175969559282,
@@ -540,118 +540,16 @@
       {
         "name": "classroomAtlas",
         "type": "image",
-        "sourcefile": "classroom_atlas.png"
+        "sourcefile": "../renderlib/.inputs/mesh/mwah 177/raytracer/classroom_atlas.png"
       }
     ],
     "shader": [
       {
-        "name": "carpet",
-        "type": "Lambertian",
+        "name": "textured_diffuse",
+        "type": "Diffuse",
         "diffuse": {
           "tex": "classroomAtlas"
-        },
-        "ambient": 0.35
-      },
-      {
-        "name": "cream_paint",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.47
-      },
-      {
-        "name": "red_paint",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.46,
-        "specular": [
-          0.59,
-          0.56,
-          0.53
-        ],
-        "phongExp": 16
-      },
-      {
-        "name": "acoustic_tile",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.49
-      },
-      {
-        "name": "rubber_and_vinyl",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.44
-      },
-      {
-        "name": "powder_coated_trim",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.48
-      },
-      {
-        "name": "anodized_hardware",
-        "type": "BlinnPhong",
-        "diffuse": [
-          0.39,
-          0.41,
-          0.43
-        ],
-        "specular": [
-          0.2,
-          0.21,
-          0.23
-        ],
-        "phongExp": 74,
-        "ambient": 0.12
-      },
-      {
-        "name": "glossy_optics",
-        "type": "BlinnPhong",
-        "diffuse": [
-          0.06,
-          0.072,
-          0.081
-        ],
-        "specular": [
-          0.33,
-          0.37,
-          0.42
-        ],
-        "phongExp": 147
-      },
-      {
-        "name": "ceiling_hardware",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.49
-      },
-      {
-        "name": "projection_fabric",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.51
-      },
-      {
-        "name": "door_veneer",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.47
+        }
       },
       {
         "name": "desktop_laminate",
@@ -662,12 +560,20 @@
         "ambient": 0.49
       },
       {
-        "name": "acoustic_grilles",
+        "name": "molded_furniture",
         "type": "Lambertian",
         "diffuse": {
           "tex": "classroomAtlas"
         },
-        "ambient": 0.43
+        "ambient": 0.48
+      },
+      {
+        "name": "rubber_and_vinyl",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.44
       },
       {
         "name": "access_point_shell",
@@ -685,60 +591,17 @@
         }
       },
       {
-        "name": "molded_furniture",
+        "name": "ceiling_fixture_outer_trim",
         "type": "Lambertian",
         "diffuse": {
-          "tex": "classroomAtlas"
+          "tex": "classroomAtlas",
+          "data": [
+            1.09,
+            1.13,
+            1.2
+          ]
         },
-        "ambient": 0.48
-      },
-      {
-        "name": "electronics_housings",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.49
-      },
-      {
-        "name": "wall_controls_and_raceways",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.48
-      },
-      {
-        "name": "printed_signs_and_labels",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.5
-      },
-      {
-        "name": "clock_face",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.49
-      },
-      {
-        "name": "whiteboards",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.5
-      },
-      {
-        "name": "door_vision_panels",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.44
+        "ambient": 1
       },
       {
         "name": "light_diffusers",
@@ -754,110 +617,51 @@
         "visibleInGloss": true
       },
       {
-        "name": "diffuse_table_frame",
-        "type": "Diffuse",
+        "name": "ceiling_fixture_inner_trim",
+        "type": "Lambertian",
         "diffuse": {
-          "tex": "classroomAtlas"
-        }
+          "tex": "classroomAtlas",
+          "data": [
+            1.59,
+            1.57,
+            1.55
+          ]
+        },
+        "ambient": 1
       },
       {
-        "name": "diffuse_chair_matte",
-        "type": "Diffuse",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        }
-      },
-      {
-        "name": "diffuse_desk_frame",
-        "type": "Diffuse",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        }
-      },
-      {
-        "name": "diffuse_desk_matte",
-        "type": "Diffuse",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        }
-      },
-      {
-        "name": "diffuse_speaker_case",
-        "type": "Diffuse",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        }
-      },
-      {
-        "name": "diffuse_wall_cream",
+        "name": "ceiling_hardware",
         "type": "Lambertian",
         "diffuse": {
           "tex": "classroomAtlas"
         },
-        "ambient": 0.68
+        "ambient": 0.49
       },
       {
-        "name": "diffuse_wall_red",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.58,
-        "specular": [
-          0.59,
-          0.56,
-          0.53
+        "name": "anodized_hardware",
+        "type": "BlinnPhong",
+        "diffuse": [
+          0.39,
+          0.41,
+          0.43
         ],
-        "phongExp": 16
-      },
-      {
-        "name": "diffuse_wall_red_return",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.58,
         "specular": [
-          0.59,
-          0.56,
-          0.53
+          0.2,
+          0.21,
+          0.23
         ],
-        "phongExp": 16
+        "phongExp": 74
       },
       {
-        "name": "diffuse_ceiling_tile_1",
+        "name": "projection_fabric",
         "type": "Lambertian",
         "diffuse": {
           "tex": "classroomAtlas"
         },
-        "ambient": 0.75
+        "ambient": 0.51
       },
       {
-        "name": "diffuse_ceiling_tile_2",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.75
-      },
-      {
-        "name": "diffuse_ceiling_tile_3",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.75
-      },
-      {
-        "name": "diffuse_ceiling_tile_4",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.75
-      },
-      {
-        "name": "diffuse_ceiling_tile_5",
+        "name": "ceiling_tile",
         "type": "Lambertian",
         "diffuse": {
           "tex": "classroomAtlas"
@@ -873,25 +677,99 @@
         "ambient": 0.86
       },
       {
-        "name": "blinnphong_vent_slats",
-        "type": "BlinnPhong",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "specular": [
-          0.14,
-          0.14,
-          0.13
-        ],
-        "phongExp": 72
-      },
-      {
         "name": "blinnphong_vent_grille",
         "type": "Lambertian",
         "diffuse": {
           "tex": "classroomAtlas"
         },
         "ambient": 0.74
+      },
+      {
+        "name": "powder_coated_trim",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.48
+      },
+      {
+        "name": "wall_controls_and_raceways",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.48
+      },
+      {
+        "name": "electronics_housings",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.49
+      },
+      {
+        "name": "glossy_optics",
+        "type": "BlinnPhong",
+        "diffuse": [
+          0.06,
+          0.072,
+          0.081
+        ],
+        "specular": [
+          0.33,
+          0.37,
+          0.42
+        ],
+        "phongExp": 147
+      },
+      {
+        "name": "door_veneer",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.47
+      },
+      {
+        "name": "door_vision_panels",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.44
+      },
+      {
+        "name": "printed_signs_and_labels",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.5
+      },
+      {
+        "name": "carpet",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.35
+      },
+      {
+        "name": "acoustic_grilles",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.43
+      },
+      {
+        "name": "projector_housing",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.78
       },
       {
         "name": "blinnphong_outlet_plate",
@@ -907,19 +785,6 @@
         "phongExp": 90
       },
       {
-        "name": "blinnphong_outlet_insert",
-        "type": "BlinnPhong",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "specular": [
-          0.06,
-          0.06,
-          0.055
-        ],
-        "phongExp": 45
-      },
-      {
         "name": "blinnphong_outlet_socket",
         "type": "BlinnPhong",
         "diffuse": {
@@ -933,37 +798,59 @@
         "phongExp": 55
       },
       {
-        "name": "projector_housing",
+        "name": "blinnphong_outlet_insert",
+        "type": "BlinnPhong",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "specular": [
+          0.06,
+          0.06,
+          0.055
+        ],
+        "phongExp": 45
+      },
+      {
+        "name": "cream_wall",
         "type": "Lambertian",
         "diffuse": {
           "tex": "classroomAtlas"
         },
-        "ambient": 0.78
+        "ambient": 0.68
       },
       {
-        "name": "whiteboard_red_wall",
+        "name": "red_wall",
         "type": "Lambertian",
         "diffuse": {
-          "tex": "classroomAtlas",
-          "data": [
-            0.86,
-            0.865,
-            0.887
-          ]
+          "tex": "classroomAtlas"
         },
-        "ambient": 0.92,
+        "ambient": 0.58,
         "specular": [
-          0.05,
-          0.05,
-          0.05
+          0.59,
+          0.56,
+          0.53
         ],
-        "phongExp": 240,
-        "reflection": 0.2,
-        "reflectionRoughness": 0.054
+        "phongExp": 16
+      },
+      {
+        "name": "clock_face",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.49
+      },
+      {
+        "name": "whiteboard_aluminum_frame",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.55
       },
       {
         "name": "whiteboard_center",
-        "type": "Lambertian",
+        "type": "BlinnPhong",
         "diffuse": {
           "tex": "classroomAtlas",
           "data": [
@@ -978,13 +865,25 @@
           0.15,
           0.15
         ],
-        "phongExp": 240,
-        "reflection": 0.29,
-        "reflectionRoughness": 0.032
+        "phongExp": 240
+      },
+      {
+        "name": "red_paint",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.46,
+        "specular": [
+          0.59,
+          0.56,
+          0.53
+        ],
+        "phongExp": 16
       },
       {
         "name": "whiteboard_east",
-        "type": "Lambertian",
+        "type": "BlinnPhong",
         "diffuse": {
           "tex": "classroomAtlas",
           "data": [
@@ -999,13 +898,11 @@
           0.15,
           0.15
         ],
-        "phongExp": 240,
-        "reflection": 0.29,
-        "reflectionRoughness": 0.032
+        "phongExp": 240
       },
       {
         "name": "whiteboard_under_screen",
-        "type": "Lambertian",
+        "type": "BlinnPhong",
         "diffuse": {
           "tex": "classroomAtlas",
           "data": [
@@ -1020,5212 +917,435 @@
           0.15,
           0.15
         ],
-        "phongExp": 240,
-        "reflection": 0.29,
-        "reflectionRoughness": 0.032
+        "phongExp": 240
       },
       {
-        "name": "whiteboard_aluminum_frame",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas"
-        },
-        "ambient": 0.55
-      },
-      {
-        "name": "ceiling_fixture_outer_trim",
-        "type": "Lambertian",
+        "name": "whiteboard_red_wall",
+        "type": "BlinnPhong",
         "diffuse": {
           "tex": "classroomAtlas",
           "data": [
-            1.09,
-            1.13,
-            1.2
+            0.86,
+            0.865,
+            0.887
           ]
         },
-        "ambient": 1.0
-      },
-      {
-        "name": "ceiling_fixture_inner_trim",
-        "type": "Lambertian",
-        "diffuse": {
-          "tex": "classroomAtlas",
-          "data": [
-            1.59,
-            1.57,
-            1.55
-          ]
-        },
-        "ambient": 1.0
+        "ambient": 0.92,
+        "specular": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "phongExp": 240
       }
     ],
     "shape": [
       {
-        "name": "auxiliary_table__powder_coated_trim",
+        "name": "room_details_textured_diffuse",
         "type": "mesh",
-        "file": "ray_objects/_parts/auxiliary_table/powder_coated_trim.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_textured_diffuse.obj",
         "shader": {
-          "ref": "diffuse_table_frame"
+          "ref": "textured_diffuse"
         }
       },
       {
-        "name": "auxiliary_table__desktop_laminate",
+        "name": "room_details_desktop_laminate",
         "type": "mesh",
-        "file": "ray_objects/_parts/auxiliary_table/desktop_laminate.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_desktop_laminate.obj",
         "shader": {
           "ref": "desktop_laminate"
         }
       },
       {
-        "name": "auxiliary_table__molded_furniture",
+        "name": "room_details_molded_furniture",
         "type": "mesh",
-        "file": "ray_objects/_parts/auxiliary_table/molded_furniture.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_molded_furniture.obj",
         "shader": {
           "ref": "molded_furniture"
         }
       },
       {
-        "name": "baseboard_wall_01",
+        "name": "baseboards",
         "type": "mesh",
-        "file": "ray_objects/baseboard_wall_01.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/baseboards.obj",
         "shader": {
           "ref": "rubber_and_vinyl"
         }
       },
       {
-        "name": "baseboard_wall_02",
+        "name": "room_details_access_point_shell",
         "type": "mesh",
-        "file": "ray_objects/baseboard_wall_02.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_03",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_03.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_04",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_04.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_05",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_05.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_06",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_06.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_07",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_07.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_08",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_08.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_09",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_09.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_10",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_10.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_11",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_11.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_12",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_12.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_13",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_13.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_14",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_14.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_15",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_15.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "baseboard_wall_16",
-        "type": "mesh",
-        "file": "ray_objects/baseboard_wall_16.obj",
-        "shader": {
-          "ref": "rubber_and_vinyl"
-        }
-      },
-      {
-        "name": "ceiling_access_point__access_point_shell",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_access_point/access_point_shell.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_access_point_shell.obj",
         "shader": {
           "ref": "access_point_shell"
         }
       },
       {
-        "name": "ceiling_access_point__status_indicators",
+        "name": "room_details_status_indicators",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_access_point/status_indicators.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_status_indicators.obj",
         "shader": {
           "ref": "status_indicators"
         }
       },
       {
-        "name": "ceiling_light_01__ceiling_hardware",
+        "name": "ceiling_fixture_outer_trim",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_01/ceiling_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_fixture_outer_trim.obj",
         "shader": {
           "ref": "ceiling_fixture_outer_trim"
         }
       },
       {
-        "name": "ceiling_light_01__light_diffusers",
+        "name": "light_diffusers",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_01/light_diffusers.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/light_diffusers.obj",
         "shader": {
           "ref": "light_diffusers"
         }
       },
       {
-        "name": "ceiling_light_01__anodized_hardware",
+        "name": "ceiling_fixture_inner_trim",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_01/anodized_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_fixture_inner_trim.obj",
         "shader": {
           "ref": "ceiling_fixture_inner_trim"
         }
       },
       {
-        "name": "ceiling_light_02__ceiling_hardware",
+        "name": "room_details_ceiling_hardware",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_02/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_02__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_02/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_02__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_02/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_03__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_03/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_03__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_03/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_03__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_03/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_04__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_04/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_04__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_04/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_04__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_04/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_05__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_05/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_05__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_05/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_05__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_05/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_06__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_06/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_06__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_06/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_06__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_06/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_07__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_07/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_07__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_07/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_07__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_07/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_08__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_08/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_08__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_08/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_08__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_08/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_09__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_09/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_09__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_09/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_09__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_09/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_10__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_10/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_10__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_10/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_10__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_10/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_11__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_11/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_11__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_11/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_11__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_11/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_12__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_12/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_12__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_12/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_12__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_12/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_13__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_13/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_13__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_13/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_13__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_13/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_14__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_14/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_14__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_14/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_14__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_14/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_15__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_15/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_15__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_15/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_15__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_15/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_16__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_16/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_16__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_16/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_16__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_16/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_17__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_17/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_17__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_17/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_17__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_17/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_18__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_18/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_18__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_18/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_18__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_18/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_19__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_19/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_19__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_19/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_19__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_19/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_20__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_20/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_20__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_20/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_20__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_20/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_21__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_21/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_21__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_21/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_21__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_21/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_22__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_22/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_22__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_22/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_22__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_22/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_23__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_23/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_23__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_23/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_23__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_23/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_24__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_24/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_outer_trim"
-        }
-      },
-      {
-        "name": "ceiling_light_24__light_diffusers",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_24/light_diffusers.obj",
-        "shader": {
-          "ref": "light_diffusers"
-        }
-      },
-      {
-        "name": "ceiling_light_24__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_light_24/anodized_hardware.obj",
-        "shader": {
-          "ref": "ceiling_fixture_inner_trim"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_round_fitting_01.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_ceiling_hardware.obj",
         "shader": {
           "ref": "ceiling_hardware"
         }
       },
       {
-        "name": "ceiling_round_fitting_02",
+        "name": "room_details_anodized_hardware",
         "type": "mesh",
-        "file": "ray_objects/ceiling_round_fitting_02.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_round_fitting_03.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_round_fitting_04.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_round_fitting_05.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_round_fitting_06.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_07__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_07/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_07__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_07/anodized_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_anodized_hardware.obj",
         "shader": {
           "ref": "anodized_hardware"
         }
       },
       {
-        "name": "ceiling_round_fitting_07__projection_fabric",
+        "name": "room_details_projection_fabric",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_07/projection_fabric.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_projection_fabric.obj",
         "shader": {
           "ref": "projection_fabric"
         }
       },
       {
-        "name": "ceiling_round_fitting_08__ceiling_hardware",
+        "name": "ceiling_tiles",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_08/ceiling_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_tiles.obj",
         "shader": {
-          "ref": "ceiling_hardware"
+          "ref": "ceiling_tile"
         }
       },
       {
-        "name": "ceiling_round_fitting_08__anodized_hardware",
+        "name": "ceiling_vent_shells",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_08/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_08__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_08/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_09__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_09/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_09__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_09/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "ceiling_round_fitting_09__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_round_fitting_09/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_01_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_01_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_02_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_02_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_03_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_03_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_04_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_04_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_05_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_05_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_06_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_06_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_07_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_07_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_08_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_08_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_09_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_09_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_10_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_10_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_11_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_11_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_12_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_12_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_13_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_13_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_14_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_14_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_15_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_15_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_16_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_16_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_17_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_17_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_18_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_18_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_19_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_19_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_20_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_20_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_21_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_21_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_22_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_22_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_23_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_23_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_01",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_01.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_02",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_02.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_03",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_03.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_04",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_04.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_05",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_05.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_06",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_06.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_07",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_07.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_08",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_08.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_09",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_09.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_2"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_10",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_10.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_4"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_11",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_11.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_1"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_12",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_12.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_3"
-        }
-      },
-      {
-        "name": "ceiling_tiles__tile_24_13",
-        "type": "mesh",
-        "file": "ray_objects/ceiling_tiles/tile_24_13.obj",
-        "shader": {
-          "ref": "diffuse_ceiling_tile_5"
-        }
-      },
-      {
-        "name": "ceiling_vent_01__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_01/ceiling_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_vent_shells.obj",
         "shader": {
           "ref": "blinnphong_vent_shell"
         }
       },
       {
-        "name": "ceiling_vent_01__acoustic_grilles",
+        "name": "ceiling_vent_grilles",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_01/acoustic_grilles.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_vent_grilles.obj",
         "shader": {
           "ref": "blinnphong_vent_grille"
         }
       },
       {
-        "name": "ceiling_vent_02__ceiling_hardware",
+        "name": "room_details_powder_coated_trim",
         "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_02/ceiling_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_vent_shell"
-        }
-      },
-      {
-        "name": "ceiling_vent_02__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_02/acoustic_grilles.obj",
-        "shader": {
-          "ref": "blinnphong_vent_grille"
-        }
-      },
-      {
-        "name": "ceiling_vent_03__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_03/ceiling_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_vent_shell"
-        }
-      },
-      {
-        "name": "ceiling_vent_03__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_03/acoustic_grilles.obj",
-        "shader": {
-          "ref": "blinnphong_vent_grille"
-        }
-      },
-      {
-        "name": "ceiling_vent_04__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_04/ceiling_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_vent_shell"
-        }
-      },
-      {
-        "name": "ceiling_vent_04__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_04/acoustic_grilles.obj",
-        "shader": {
-          "ref": "blinnphong_vent_grille"
-        }
-      },
-      {
-        "name": "ceiling_vent_05__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_05/ceiling_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_vent_shell"
-        }
-      },
-      {
-        "name": "ceiling_vent_05__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_05/acoustic_grilles.obj",
-        "shader": {
-          "ref": "blinnphong_vent_grille"
-        }
-      },
-      {
-        "name": "ceiling_vent_06__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_06/ceiling_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_vent_shell"
-        }
-      },
-      {
-        "name": "ceiling_vent_06__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_06/acoustic_grilles.obj",
-        "shader": {
-          "ref": "blinnphong_vent_grille"
-        }
-      },
-      {
-        "name": "ceiling_vent_07__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_07/ceiling_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_vent_shell"
-        }
-      },
-      {
-        "name": "ceiling_vent_07__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/ceiling_vent_07/acoustic_grilles.obj",
-        "shader": {
-          "ref": "blinnphong_vent_grille"
-        }
-      },
-      {
-        "name": "desk_cabling__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/desk_cabling/powder_coated_trim.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_powder_coated_trim.obj",
         "shader": {
           "ref": "powder_coated_trim"
         }
       },
       {
-        "name": "desk_cabling__projection_fabric",
+        "name": "room_details_wall_controls_and_raceways",
         "type": "mesh",
-        "file": "ray_objects/_parts/desk_cabling/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "desk_cabling__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/desk_cabling/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "desk_cabling__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/desk_cabling/wall_controls_and_raceways.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_wall_controls_and_raceways.obj",
         "shader": {
           "ref": "wall_controls_and_raceways"
         }
       },
       {
-        "name": "desk_connectors__projection_fabric",
+        "name": "room_details_electronics_housings",
         "type": "mesh",
-        "file": "ray_objects/_parts/desk_connectors/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "desk_connectors__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/desk_connectors/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "desk_keypad__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/desk_keypad/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "desk_keypad__electronics_housings",
-        "type": "mesh",
-        "file": "ray_objects/_parts/desk_keypad/electronics_housings.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_electronics_housings.obj",
         "shader": {
           "ref": "electronics_housings"
         }
       },
       {
-        "name": "document_camera__electronics_housings",
+        "name": "room_details_glossy_optics",
         "type": "mesh",
-        "file": "ray_objects/_parts/document_camera/electronics_housings.obj",
-        "shader": {
-          "ref": "electronics_housings"
-        }
-      },
-      {
-        "name": "document_camera__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/document_camera/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "document_camera__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/document_camera/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "document_camera__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/document_camera/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "document_camera__glossy_optics",
-        "type": "mesh",
-        "file": "ray_objects/_parts/document_camera/glossy_optics.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_glossy_optics.obj",
         "shader": {
           "ref": "glossy_optics"
         }
       },
       {
-        "name": "document_camera__anodized_hardware",
+        "name": "doors_powder_coated_trim",
         "type": "mesh",
-        "file": "ray_objects/_parts/document_camera/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "door_east__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_east/powder_coated_trim.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_powder_coated_trim.obj",
         "shader": {
           "ref": "powder_coated_trim"
         }
       },
       {
-        "name": "door_east__door_veneer",
+        "name": "door_wood",
         "type": "mesh",
-        "file": "ray_objects/_parts/door_east/door_veneer.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/door_wood.obj",
         "shader": {
           "ref": "door_veneer"
         }
       },
       {
-        "name": "door_east__anodized_hardware",
+        "name": "doors_anodized_hardware",
         "type": "mesh",
-        "file": "ray_objects/_parts/door_east/anodized_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_anodized_hardware.obj",
         "shader": {
           "ref": "anodized_hardware"
         }
       },
       {
-        "name": "door_east__wall_controls_and_raceways",
+        "name": "doors_wall_controls_and_raceways",
         "type": "mesh",
-        "file": "ray_objects/_parts/door_east/wall_controls_and_raceways.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_wall_controls_and_raceways.obj",
         "shader": {
           "ref": "wall_controls_and_raceways"
         }
       },
       {
-        "name": "door_east__ceiling_hardware",
+        "name": "doors_ceiling_hardware",
         "type": "mesh",
-        "file": "ray_objects/_parts/door_east/ceiling_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_ceiling_hardware.obj",
         "shader": {
           "ref": "ceiling_hardware"
         }
       },
       {
-        "name": "door_east__door_vision_panels",
+        "name": "door_windows",
         "type": "mesh",
-        "file": "ray_objects/_parts/door_east/door_vision_panels.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/door_windows.obj",
         "shader": {
           "ref": "door_vision_panels"
         }
       },
       {
-        "name": "door_south__powder_coated_trim",
+        "name": "doors_printed_signs_and_labels",
         "type": "mesh",
-        "file": "ray_objects/_parts/door_south/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "door_south__door_veneer",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_south/door_veneer.obj",
-        "shader": {
-          "ref": "door_veneer"
-        }
-      },
-      {
-        "name": "door_south__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_south/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "door_south__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_south/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "door_south__printed_signs_and_labels",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_south/printed_signs_and_labels.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_printed_signs_and_labels.obj",
         "shader": {
           "ref": "printed_signs_and_labels"
-        }
-      },
-      {
-        "name": "door_west_recess__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_west_recess/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "door_west_recess__door_veneer",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_west_recess/door_veneer.obj",
-        "shader": {
-          "ref": "door_veneer"
-        }
-      },
-      {
-        "name": "door_west_recess__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_west_recess/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "door_west_recess__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_west_recess/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "door_west_recess__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_west_recess/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "door_west_recess__door_vision_panels",
-        "type": "mesh",
-        "file": "ray_objects/_parts/door_west_recess/door_vision_panels.obj",
-        "shader": {
-          "ref": "door_vision_panels"
         }
       },
       {
         "name": "floor",
         "type": "mesh",
-        "file": "ray_objects/floor.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/floor.obj",
         "shader": {
           "ref": "carpet"
         }
       },
       {
-        "name": "floor_cable_cover",
+        "name": "raceways_and_controls_rubber_and_vinyl",
         "type": "mesh",
-        "file": "ray_objects/floor_cable_cover.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/raceways_and_controls_rubber_and_vinyl.obj",
         "shader": {
           "ref": "rubber_and_vinyl"
         }
       },
       {
-        "name": "front_wall_conduit",
+        "name": "raceways_and_controls_powder_coated_trim",
         "type": "mesh",
-        "file": "ray_objects/front_wall_conduit.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/raceways_and_controls_powder_coated_trim.obj",
         "shader": {
           "ref": "powder_coated_trim"
         }
       },
       {
-        "name": "front_wall_conduit_controls__wall_controls_and_raceways",
+        "name": "raceways_and_controls_wall_controls_and_raceways",
         "type": "mesh",
-        "file": "ray_objects/_parts/front_wall_conduit_controls/wall_controls_and_raceways.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/raceways_and_controls_wall_controls_and_raceways.obj",
         "shader": {
           "ref": "wall_controls_and_raceways"
         }
       },
       {
-        "name": "front_wall_conduit_controls__powder_coated_trim",
+        "name": "raceways_and_controls_anodized_hardware",
         "type": "mesh",
-        "file": "ray_objects/_parts/front_wall_conduit_controls/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "front_wall_conduit_controls__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/front_wall_conduit_controls/anodized_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/raceways_and_controls_anodized_hardware.obj",
         "shader": {
           "ref": "anodized_hardware"
         }
       },
       {
-        "name": "gooseneck_microphone__powder_coated_trim",
+        "name": "room_details_acoustic_grilles",
         "type": "mesh",
-        "file": "ray_objects/_parts/gooseneck_microphone/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "gooseneck_microphone__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/gooseneck_microphone/acoustic_grilles.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_acoustic_grilles.obj",
         "shader": {
           "ref": "acoustic_grilles"
         }
       },
       {
-        "name": "instructor_chair__powder_coated_trim",
+        "name": "room_details_printed_signs_and_labels",
         "type": "mesh",
-        "file": "ray_objects/_parts/instructor_chair/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "instructor_chair__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/instructor_chair/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "instructor_chair__molded_furniture",
-        "type": "mesh",
-        "file": "ray_objects/_parts/instructor_chair/molded_furniture.obj",
-        "shader": {
-          "ref": "diffuse_chair_matte"
-        }
-      },
-      {
-        "name": "instructor_chair__printed_signs_and_labels",
-        "type": "mesh",
-        "file": "ray_objects/_parts/instructor_chair/printed_signs_and_labels.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_printed_signs_and_labels.obj",
         "shader": {
           "ref": "printed_signs_and_labels"
         }
       },
       {
-        "name": "instructor_desk__powder_coated_trim",
+        "name": "room_details_projector_housing",
         "type": "mesh",
-        "file": "ray_objects/_parts/instructor_desk/powder_coated_trim.obj",
-        "shader": {
-          "ref": "diffuse_desk_frame"
-        }
-      },
-      {
-        "name": "instructor_desk__desktop_laminate",
-        "type": "mesh",
-        "file": "ray_objects/_parts/instructor_desk/desktop_laminate.obj",
-        "shader": {
-          "ref": "desktop_laminate"
-        }
-      },
-      {
-        "name": "instructor_desk__molded_furniture",
-        "type": "mesh",
-        "file": "ray_objects/_parts/instructor_desk/molded_furniture.obj",
-        "shader": {
-          "ref": "diffuse_desk_matte"
-        }
-      },
-      {
-        "name": "instructor_desk__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/instructor_desk/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "instructor_desk__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/instructor_desk/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "pedestal_fan__molded_furniture",
-        "type": "mesh",
-        "file": "ray_objects/_parts/pedestal_fan/molded_furniture.obj",
-        "shader": {
-          "ref": "molded_furniture"
-        }
-      },
-      {
-        "name": "pedestal_fan__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/pedestal_fan/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "pedestal_fan__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/pedestal_fan/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "projection_screen_left__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projection_screen_left/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "projection_screen_left__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projection_screen_left/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "projection_screen_right__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projection_screen_right/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "projection_screen_right__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projection_screen_right/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "projection_screen_right__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projection_screen_right/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "projector_east__electronics_housings",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_east/electronics_housings.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_projector_housing.obj",
         "shader": {
           "ref": "projector_housing"
         }
       },
       {
-        "name": "projector_east__powder_coated_trim",
+        "name": "outlet_plates",
         "type": "mesh",
-        "file": "ray_objects/_parts/projector_east/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "projector_east__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_east/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "projector_east__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_east/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "projector_east__glossy_optics",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_east/glossy_optics.obj",
-        "shader": {
-          "ref": "glossy_optics"
-        }
-      },
-      {
-        "name": "projector_east__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_east/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "projector_west__electronics_housings",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_west/electronics_housings.obj",
-        "shader": {
-          "ref": "projector_housing"
-        }
-      },
-      {
-        "name": "projector_west__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_west/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "projector_west__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_west/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "projector_west__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_west/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "projector_west__glossy_optics",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_west/glossy_optics.obj",
-        "shader": {
-          "ref": "glossy_optics"
-        }
-      },
-      {
-        "name": "projector_west__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/projector_west/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "raceway_01",
-        "type": "mesh",
-        "file": "ray_objects/raceway_01.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "raceway_01_plate_01_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_01_power/anodized_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/outlet_plates.obj",
         "shader": {
           "ref": "blinnphong_outlet_plate"
         }
       },
       {
-        "name": "raceway_01_plate_01_power__powder_coated_trim",
+        "name": "outlet_sockets",
         "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_01_power/powder_coated_trim.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/outlet_sockets.obj",
         "shader": {
           "ref": "blinnphong_outlet_socket"
         }
       },
       {
-        "name": "raceway_01_plate_01_power__wall_controls_and_raceways",
+        "name": "outlet_inserts",
         "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_01_power/wall_controls_and_raceways.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/outlet_inserts.obj",
         "shader": {
           "ref": "blinnphong_outlet_insert"
         }
       },
       {
-        "name": "raceway_01_plate_02_power__anodized_hardware",
+        "name": "posters_and_signs",
         "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_02_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_01_plate_02_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_02_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "raceway_01_plate_02_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_02_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "raceway_01_plate_03_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_03_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_01_plate_03_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_03_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "raceway_01_plate_03_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_03_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "raceway_01_plate_04_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_04_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_01_plate_04_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_04_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "raceway_01_plate_04_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_04_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "raceway_01_plate_05_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_05_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_01_plate_05_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_05_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "raceway_01_plate_05_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_01_plate_05_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "raceway_01_plate_06_blank",
-        "type": "mesh",
-        "file": "ray_objects/raceway_01_plate_06_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_02",
-        "type": "mesh",
-        "file": "ray_objects/raceway_02.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "raceway_02_plate_01_blank",
-        "type": "mesh",
-        "file": "ray_objects/raceway_02_plate_01_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_02_plate_02_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_02_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_02_plate_02_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_02_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "raceway_02_plate_02_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_02_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "raceway_02_plate_03_data__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_03_data/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_02_plate_03_data__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_03_data/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "raceway_02_plate_04_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_04_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_02_plate_04_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_04_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "raceway_02_plate_04_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_04_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "raceway_02_plate_05_blank",
-        "type": "mesh",
-        "file": "ray_objects/raceway_02_plate_05_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_02_plate_06_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_06_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "raceway_02_plate_06_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_06_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "raceway_02_plate_06_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/raceway_02_plate_06_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "sign_av_operating_guide",
-        "type": "mesh",
-        "file": "ray_objects/sign_av_operating_guide.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/posters_and_signs.obj",
         "shader": {
           "ref": "printed_signs_and_labels"
         }
       },
       {
-        "name": "sign_classroom_champ",
+        "name": "cream_walls",
         "type": "mesh",
-        "file": "ray_objects/sign_classroom_champ.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/cream_walls.obj",
         "shader": {
-          "ref": "printed_signs_and_labels"
+          "ref": "cream_wall"
         }
       },
       {
-        "name": "sign_do_not_pick_up_viruses",
+        "name": "red_walls",
         "type": "mesh",
-        "file": "ray_objects/sign_do_not_pick_up_viruses.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/red_walls.obj",
         "shader": {
-          "ref": "printed_signs_and_labels"
+          "ref": "red_wall"
         }
       },
       {
-        "name": "sign_evacuation_route",
+        "name": "room_details_clock_face",
         "type": "mesh",
-        "file": "ray_objects/sign_evacuation_route.obj",
-        "shader": {
-          "ref": "printed_signs_and_labels"
-        }
-      },
-      {
-        "name": "sign_recessed_door",
-        "type": "mesh",
-        "file": "ray_objects/sign_recessed_door.obj",
-        "shader": {
-          "ref": "printed_signs_and_labels"
-        }
-      },
-      {
-        "name": "speaker_east__electronics_housings",
-        "type": "mesh",
-        "file": "ray_objects/_parts/speaker_east/electronics_housings.obj",
-        "shader": {
-          "ref": "diffuse_speaker_case"
-        }
-      },
-      {
-        "name": "speaker_east__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/speaker_east/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "speaker_east__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/speaker_east/acoustic_grilles.obj",
-        "shader": {
-          "ref": "acoustic_grilles"
-        }
-      },
-      {
-        "name": "speaker_east__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/speaker_east/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "speaker_west__electronics_housings",
-        "type": "mesh",
-        "file": "ray_objects/_parts/speaker_west/electronics_housings.obj",
-        "shader": {
-          "ref": "diffuse_speaker_case"
-        }
-      },
-      {
-        "name": "speaker_west__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/speaker_west/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "speaker_west__acoustic_grilles",
-        "type": "mesh",
-        "file": "ray_objects/_parts/speaker_west/acoustic_grilles.obj",
-        "shader": {
-          "ref": "acoustic_grilles"
-        }
-      },
-      {
-        "name": "speaker_west__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/speaker_west/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "switch_east_door__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/switch_east_door/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "switch_east_door__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/switch_east_door/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "switch_south_door__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/switch_south_door/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "switch_south_door__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/switch_south_door/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "wall_01",
-        "type": "mesh",
-        "file": "ray_objects/wall_01.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_02",
-        "type": "mesh",
-        "file": "ray_objects/wall_02.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_03",
-        "type": "mesh",
-        "file": "ray_objects/wall_03.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_04",
-        "type": "mesh",
-        "file": "ray_objects/wall_04.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_05",
-        "type": "mesh",
-        "file": "ray_objects/wall_05.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_05_plate_01_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_05_plate_01_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_05_plate_01_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_05_plate_01_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_05_plate_01_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_05_plate_01_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_05_plate_02_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_05_plate_02_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_05_plate_02_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_05_plate_02_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_05_plate_02_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_05_plate_02_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_06",
-        "type": "mesh",
-        "file": "ray_objects/wall_06.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_07",
-        "type": "mesh",
-        "file": "ray_objects/wall_07.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_08",
-        "type": "mesh",
-        "file": "ray_objects/wall_08.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_09",
-        "type": "mesh",
-        "file": "ray_objects/wall_09.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_09_plate_01_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_09_plate_01_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_09_plate_02_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_09_plate_02_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_09_plate_02_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_09_plate_02_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_09_plate_02_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_09_plate_02_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_09_plate_03_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_09_plate_03_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_10",
-        "type": "mesh",
-        "file": "ray_objects/wall_10.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_11",
-        "type": "mesh",
-        "file": "ray_objects/wall_11.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_11_plate_01_data__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_01_data/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_11_plate_01_data__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_01_data/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_11_plate_02_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_11_plate_02_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_11_plate_03_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_03_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_11_plate_03_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_03_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_11_plate_03_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_03_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_11_plate_04_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_11_plate_04_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_11_plate_05_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_11_plate_05_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_11_plate_06_data__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_06_data/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_11_plate_06_data__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_06_data/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_11_plate_07_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_07_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_11_plate_07_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_07_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_11_plate_07_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_11_plate_07_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_12",
-        "type": "mesh",
-        "file": "ray_objects/wall_12.obj",
-        "shader": {
-          "ref": "diffuse_wall_red"
-        }
-      },
-      {
-        "name": "wall_12_plate_01_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_12_plate_01_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_12_plate_01_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_12_plate_01_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_12_plate_01_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_12_plate_01_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_12_plate_02_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_12_plate_02_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_12_plate_03_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_12_plate_03_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_12_plate_04_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_12_plate_04_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_12_plate_05_blank",
-        "type": "mesh",
-        "file": "ray_objects/wall_12_plate_05_blank.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_12_plate_06_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_12_plate_06_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_12_plate_06_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_12_plate_06_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_12_plate_06_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_12_plate_06_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_13",
-        "type": "mesh",
-        "file": "ray_objects/wall_13.obj",
-        "shader": {
-          "ref": "diffuse_wall_cream"
-        }
-      },
-      {
-        "name": "wall_13_plate_01_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_13_plate_01_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_13_plate_01_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_13_plate_01_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_13_plate_01_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_13_plate_01_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_13_plate_02_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_13_plate_02_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_13_plate_02_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_13_plate_02_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_13_plate_02_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_13_plate_02_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_14",
-        "type": "mesh",
-        "file": "ray_objects/wall_14.obj",
-        "shader": {
-          "ref": "diffuse_wall_red_return"
-        }
-      },
-      {
-        "name": "wall_15",
-        "type": "mesh",
-        "file": "ray_objects/wall_15.obj",
-        "shader": {
-          "ref": "diffuse_wall_red_return"
-        }
-      },
-      {
-        "name": "wall_16",
-        "type": "mesh",
-        "file": "ray_objects/wall_16.obj",
-        "shader": {
-          "ref": "diffuse_wall_red"
-        }
-      },
-      {
-        "name": "wall_16_plate_01_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_16_plate_01_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_16_plate_01_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_16_plate_01_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_16_plate_01_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_16_plate_01_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_16_plate_02_power__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_16_plate_02_power/anodized_hardware.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_plate"
-        }
-      },
-      {
-        "name": "wall_16_plate_02_power__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_16_plate_02_power/powder_coated_trim.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_socket"
-        }
-      },
-      {
-        "name": "wall_16_plate_02_power__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_16_plate_02_power/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "blinnphong_outlet_insert"
-        }
-      },
-      {
-        "name": "wall_av_button_panel__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_av_button_panel/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "wall_av_button_panel__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_av_button_panel/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "wall_av_control_plate__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_av_control_plate/anodized_hardware.obj",
-        "shader": {
-          "ref": "anodized_hardware"
-        }
-      },
-      {
-        "name": "wall_av_control_plate__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_av_control_plate/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "wall_clock__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_clock/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "wall_clock__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_clock/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "wall_clock__clock_face",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wall_clock/clock_face.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_clock_face.obj",
         "shader": {
           "ref": "clock_face"
         }
       },
       {
-        "name": "west_wall_upper_housing",
+        "name": "whiteboard_frames",
         "type": "mesh",
-        "file": "ray_objects/west_wall_upper_housing.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "whiteboard_center__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_center/anodized_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_frames.obj",
         "shader": {
           "ref": "whiteboard_aluminum_frame"
         }
       },
       {
-        "name": "whiteboard_center__whiteboards",
+        "name": "whiteboard_center",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_center/whiteboards.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_center.obj",
         "shader": {
           "ref": "whiteboard_center"
         }
       },
       {
-        "name": "whiteboard_center__wall_controls_and_raceways",
+        "name": "whiteboard_wall_controls_and_raceways",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_center/wall_controls_and_raceways.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_wall_controls_and_raceways.obj",
         "shader": {
           "ref": "wall_controls_and_raceways"
         }
       },
       {
-        "name": "whiteboard_center__powder_coated_trim",
+        "name": "whiteboard_powder_coated_trim",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_center/powder_coated_trim.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_powder_coated_trim.obj",
         "shader": {
           "ref": "powder_coated_trim"
         }
       },
       {
-        "name": "whiteboard_center__projection_fabric",
+        "name": "whiteboard_projection_fabric",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_center/projection_fabric.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_projection_fabric.obj",
         "shader": {
           "ref": "projection_fabric"
         }
       },
       {
-        "name": "whiteboard_center__red_paint",
+        "name": "whiteboard_red_paint",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_center/red_paint.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_red_paint.obj",
         "shader": {
           "ref": "red_paint"
         }
       },
       {
-        "name": "whiteboard_center__ceiling_hardware",
+        "name": "whiteboard_ceiling_hardware",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_center/ceiling_hardware.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_ceiling_hardware.obj",
         "shader": {
           "ref": "ceiling_hardware"
         }
       },
       {
-        "name": "whiteboard_east__anodized_hardware",
+        "name": "whiteboard_east",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_east/anodized_hardware.obj",
-        "shader": {
-          "ref": "whiteboard_aluminum_frame"
-        }
-      },
-      {
-        "name": "whiteboard_east__whiteboards",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_east/whiteboards.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_east.obj",
         "shader": {
           "ref": "whiteboard_east"
         }
       },
       {
-        "name": "whiteboard_east__wall_controls_and_raceways",
+        "name": "whiteboard_under_screen",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_east/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "whiteboard_east__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_east/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "whiteboard_east__red_paint",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_east/red_paint.obj",
-        "shader": {
-          "ref": "red_paint"
-        }
-      },
-      {
-        "name": "whiteboard_east__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_east/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "whiteboard_east__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_east/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "whiteboard_under_left_screen__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_under_left_screen/anodized_hardware.obj",
-        "shader": {
-          "ref": "whiteboard_aluminum_frame"
-        }
-      },
-      {
-        "name": "whiteboard_under_left_screen__whiteboards",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_under_left_screen/whiteboards.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_under_screen.obj",
         "shader": {
           "ref": "whiteboard_under_screen"
         }
       },
       {
-        "name": "whiteboard_under_left_screen__wall_controls_and_raceways",
+        "name": "whiteboard_red_wall",
         "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_under_left_screen/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "whiteboard_under_left_screen__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_under_left_screen/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "whiteboard_under_left_screen__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_under_left_screen/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "whiteboard_under_left_screen__red_paint",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_under_left_screen/red_paint.obj",
-        "shader": {
-          "ref": "red_paint"
-        }
-      },
-      {
-        "name": "whiteboard_west__anodized_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_west/anodized_hardware.obj",
-        "shader": {
-          "ref": "whiteboard_aluminum_frame"
-        }
-      },
-      {
-        "name": "whiteboard_west__whiteboards",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_west/whiteboards.obj",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_red_wall.obj",
         "shader": {
           "ref": "whiteboard_red_wall"
-        }
-      },
-      {
-        "name": "whiteboard_west__wall_controls_and_raceways",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_west/wall_controls_and_raceways.obj",
-        "shader": {
-          "ref": "wall_controls_and_raceways"
-        }
-      },
-      {
-        "name": "whiteboard_west__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_west/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "whiteboard_west__powder_coated_trim",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_west/powder_coated_trim.obj",
-        "shader": {
-          "ref": "powder_coated_trim"
-        }
-      },
-      {
-        "name": "whiteboard_west__red_paint",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_west/red_paint.obj",
-        "shader": {
-          "ref": "red_paint"
-        }
-      },
-      {
-        "name": "whiteboard_west__ceiling_hardware",
-        "type": "mesh",
-        "file": "ray_objects/_parts/whiteboard_west/ceiling_hardware.obj",
-        "shader": {
-          "ref": "ceiling_hardware"
-        }
-      },
-      {
-        "name": "wipe_dispenser__projection_fabric",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wipe_dispenser/projection_fabric.obj",
-        "shader": {
-          "ref": "projection_fabric"
-        }
-      },
-      {
-        "name": "wipe_dispenser__electronics_housings",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wipe_dispenser/electronics_housings.obj",
-        "shader": {
-          "ref": "electronics_housings"
-        }
-      },
-      {
-        "name": "wipe_dispenser__printed_signs_and_labels",
-        "type": "mesh",
-        "file": "ray_objects/_parts/wipe_dispenser/printed_signs_and_labels.obj",
-        "shader": {
-          "ref": "printed_signs_and_labels"
         }
       }
     ]

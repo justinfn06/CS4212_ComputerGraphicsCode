@@ -9,11 +9,11 @@ class BlinnPhong : public Shader
 {
 public:
     BlinnPhong(vec3 diffuseColor, vec3 specularColor, double exponent,
-               std::shared_ptr<const ImageTexture> texture = {})
+               std::shared_ptr<const ImageTexture> texture = {}, double ambient = 0.0)
         : kd(diffuseColor),
           ks(specularColor),
           phongExp(exponent),
-          texture(texture) {}
+          texture(texture), ambient(ambient) {}
 
     vec3 rayColor(
         const HitStruct& h,
@@ -23,7 +23,7 @@ public:
     ) override
     {
         const vec3 albedo = texture ? kd * texture->sample(h.uv) : kd;
-        vec3 result(0, 0, 0);
+        vec3 result = ambient * albedo;
 
         for (const auto& light : lights) {
             double nDotL =
@@ -57,4 +57,5 @@ private:
     vec3 ks;
     double phongExp;
     std::shared_ptr<const ImageTexture> texture;
+    double ambient;
 };

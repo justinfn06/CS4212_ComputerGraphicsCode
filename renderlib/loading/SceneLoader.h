@@ -93,7 +93,8 @@ public:
                     convert(desc.diffuse.data),
                     convert(desc.specular.data),
                     desc.phongExp,
-                    findTexture(desc.diffuse)
+                    findTexture(desc.diffuse),
+                    desc.ambient
                 );
         }
         else if (desc.type == "Mirror") {

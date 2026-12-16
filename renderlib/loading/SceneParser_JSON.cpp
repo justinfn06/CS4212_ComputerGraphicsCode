@@ -233,6 +233,7 @@ void SceneParser_JSON::parseShader(const json &shader) {
     shaderDesc.specular = extractShaderProperty(shader, "specular");
 
     shaderDesc.phongExp = shader.value("phongExp", 1.0f);
+    shaderDesc.ambient = shader.value("ambient", 0.0f);
   }
 
   else if (shaderDesc.type == "Mirror") {
