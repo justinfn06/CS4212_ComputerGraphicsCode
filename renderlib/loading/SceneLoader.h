@@ -16,6 +16,7 @@
 #include <algorithm>
 #include <limits>
 #include "../materials/diffuse.h"
+#include "../materials/dielectric.h"
 
 class SceneLoader : public ISceneLoader
 {
@@ -96,20 +97,16 @@ public:
                 );
         }
         else if (desc.type == "Mirror") {
-            scene.shaders[desc.name] =
-                std::make_unique<Mirror>(
-                    convert(desc.specular.data)
-                );
+            scene.shaders[desc.name] = std::make_unique<Mirror>(convert(desc.specular.data));
+        }
+        else if (desc.type == "Dielectric") {
+            scene.shaders[desc.name] = std::make_unique<Dielectric>(desc.refractiveIndex);
         }
         else if (desc.type == "Normal") {
-            scene.shaders[desc.name] =
-                std::make_unique<Normal>();
+            scene.shaders[desc.name] = std::make_unique<Normal>();
         }
         else if (desc.type == "ConstantColor") {
-            scene.shaders[desc.name] =
-                std::make_unique<ConstantColor>(
-                    convert(desc.color.data), findTexture(desc.color)
-                );
+            scene.shaders[desc.name] = std::make_unique<ConstantColor>(convert(desc.color.data), findTexture(desc.color));
         }
     }
 

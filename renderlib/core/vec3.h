@@ -132,5 +132,12 @@ inline vec3 reflect(const vec3& v, const vec3& n) {
     return v - 2 * dot(v, n) * n;
 }
 
+inline vec3 refract(const vec3& incoming, const vec3& normal, double ratio) {
+    const double cosTheta = std::fmin(dot(-incoming, normal), 1.0);
+    const vec3 perpendicular = ratio * (incoming + cosTheta * normal);
+    const vec3 parallel = -std::sqrt(std::fmax(0.0, 1.0 - perpendicular.length_squared())) * normal;
+    return perpendicular + parallel;
+}
+
 
 #endif
