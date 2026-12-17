@@ -5,7 +5,7 @@
       "height": 480
     },
     "sceneParameters": {
-      "areaLightSamples": 4
+      "areaLightSamples": 8
     },
     "camera": [
       {

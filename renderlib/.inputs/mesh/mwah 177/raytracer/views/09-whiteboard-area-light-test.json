@@ -1,11 +1,11 @@
 {
   "scene": {
     "image": {
-      "width": 480,
-      "height": 360
+      "width": 1280,
+      "height": 720
     },
     "sceneParameters": {
-      "areaLightSamples": 24
+      "areaLightSamples": 8
     },
     "camera": [
       {
