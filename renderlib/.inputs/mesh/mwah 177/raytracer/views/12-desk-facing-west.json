@@ -1,0 +1,2524 @@
+{
+  "scene": {
+    "image": {
+      "width": 1280,
+      "height": 720
+    },
+    "sceneParameters": {
+      "areaLightSamples": 16
+    },
+    "camera": [
+      {
+        "name": "12-desk-facing-west",
+        "type": "perspective",
+        "position": [
+          0.235,
+          0.037,
+          -0.35
+        ],
+        "lookatPoint": [
+          0.095,
+          -0.028,
+          -0.303
+        ],
+        "focalLength": 1,
+        "imagePlaneWidth": 1.86
+      }
+    ],
+    "light": [
+      {
+        "type": "area",
+        "position": [
+          0.7805447530736216,
+          0.19332322243364772,
+          -0.2792108742320183
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958439,
+        "length": 0.1379556758245143,
+        "intensity": [
+          2.3834752938800587,
+          2.3289958585913717,
+          2.247276705658341
+        ],
+        "name": "ceiling_light_01"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.6104307547537206,
+          0.19332322243364772,
+          -0.29244978464055693
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958453,
+        "length": 0.13795567582451462,
+        "intensity": [
+          2.3834752938800476,
+          2.3289958585913606,
+          2.2472767056583303
+        ],
+        "name": "ceiling_light_02"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.4403168275289596,
+          0.19332322243364772,
+          -0.3056886950490955
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958453,
+        "length": 0.13795567582451462,
+        "intensity": [
+          2.3834752938800476,
+          2.3289958585913606,
+          2.2472767056583303
+        ],
+        "name": "ceiling_light_03"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.2702028292090586,
+          0.19332322243364772,
+          -0.31892756991006405
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958472,
+        "length": 0.137955675824515,
+        "intensity": [
+          2.3834752938800334,
+          2.328995858591347,
+          2.247276705658317
+        ],
+        "name": "ceiling_light_04"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.10008890198429768,
+          0.19332322243364772,
+          -0.3321664803186026
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512207257120668,
+        "length": 0.13795596952584577,
+        "intensity": [
+          2.3834651452924396,
+          2.3289859419714696,
+          2.2472671369900143
+        ],
+        "name": "ceiling_light_05"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.0700250963356033,
+          0.19332322243364772,
+          -0.3454053196320012
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958471,
+        "length": 0.13795567582451498,
+        "intensity": [
+          2.3834752938800343,
+          2.3289958585913477,
+          2.2472767056583183
+        ],
+        "name": "ceiling_light_06"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.24013902356036426,
+          0.19332322243364772,
+          -0.35864423004053975
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958467,
+        "length": 0.1379556758245149,
+        "intensity": [
+          2.383475293880038,
+          2.3289958585913513,
+          2.247276705658321
+        ],
+        "name": "ceiling_light_07"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.41025302188026525,
+          0.19332322243364772,
+          -0.37188310490150833
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958453,
+        "length": 0.13795567582451462,
+        "intensity": [
+          2.3834752938800476,
+          2.3289958585913606,
+          2.2472767056583303
+        ],
+        "name": "ceiling_light_08"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.5803669846525962,
+          0.19332322243364772,
+          -0.3851220153100469
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958451,
+        "length": 0.13795567582451457,
+        "intensity": [
+          2.3834752938800494,
+          2.3289958585913624,
+          2.247276705658332
+        ],
+        "name": "ceiling_light_09"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.7540669322565443,
+          0.19332322243364772,
+          0.06101705131264362
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958468,
+        "length": 0.13795567582451493,
+        "intensity": [
+          2.383475293880036,
+          2.3289958585913495,
+          2.2472767056583196
+        ],
+        "name": "ceiling_light_10"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.4138390067118824,
+          0.19332322243364772,
+          0.034539266043136466
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512207257120667,
+        "length": 0.1379559695258457,
+        "intensity": [
+          2.3834651452924414,
+          2.328985941971471,
+          2.247267136990016
+        ],
+        "name": "ceiling_light_11"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.0736110811672205,
+          0.19332322243364772,
+          0.00806144522605928
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512207257120675,
+        "length": 0.13795596952584588,
+        "intensity": [
+          2.383465145292435,
+          2.328985941971465,
+          2.2472671369900103
+        ],
+        "name": "ceiling_light_12"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.26661684437744143,
+          0.19332322243364772,
+          -0.018416304495877844
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958464,
+        "length": 0.13795567582451482,
+        "intensity": [
+          2.3834752938800396,
+          2.328995858591353,
+          2.247276705658323
+        ],
+        "name": "ceiling_light_13"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.6068447699221033,
+          0.19332322243364772,
+          -0.044894089765385
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958472,
+        "length": 0.137955675824515,
+        "intensity": [
+          2.383475293880034,
+          2.3289958585913473,
+          2.2472767056583174
+        ],
+        "name": "ceiling_light_14"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.7275891114394671,
+          0.19332322243364772,
+          0.40124497685730554
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958465,
+        "length": 0.13795567582451487,
+        "intensity": [
+          2.3834752938800388,
+          2.328995858591352,
+          2.2472767056583223
+        ],
+        "name": "ceiling_light_15"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.5574751486671362,
+          0.19332322243364772,
+          0.3880060664487669
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958457,
+        "length": 0.13795567582451468,
+        "intensity": [
+          2.383475293880045,
+          2.328995858591358,
+          2.247276705658328
+        ],
+        "name": "ceiling_light_16"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.3873611858948053,
+          0.19332322243364772,
+          0.37476719158779837
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512207257120678,
+        "length": 0.13795596952584596,
+        "intensity": [
+          2.3834651452924325,
+          2.3289859419714625,
+          2.2472671369900077
+        ],
+        "name": "ceiling_light_17"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.2172472231224743,
+          0.19332322243364772,
+          0.3615282811792598
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958456,
+        "length": 0.13795567582451465,
+        "intensity": [
+          2.383475293880046,
+          2.3289958585913593,
+          2.247276705658329
+        ],
+        "name": "ceiling_light_18"
+      },
+      {
+        "type": "area",
+        "position": [
+          0.04713326035014332,
+          0.19332322243364772,
+          0.3482893707707212
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512207257120678,
+        "length": 0.13795596952584593,
+        "intensity": [
+          2.3834651452924334,
+          2.3289859419714634,
+          2.2472671369900086
+        ],
+        "name": "ceiling_light_19"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.12298070242218764,
+          0.19332322243364772,
+          0.33505053145732266
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512207257120675,
+        "length": 0.1379559695258459,
+        "intensity": [
+          2.3834651452924343,
+          2.3289859419714642,
+          2.2472671369900095
+        ],
+        "name": "ceiling_light_20"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.2930946651945186,
+          0.19332322243364772,
+          0.3218116210487841
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958457,
+        "length": 0.13795567582451468,
+        "intensity": [
+          2.383475293880045,
+          2.328995858591358,
+          2.247276705658328
+        ],
+        "name": "ceiling_light_21"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.46320862796684953,
+          0.19332322243364772,
+          0.3085727461878155
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958468,
+        "length": 0.13795567582451493,
+        "intensity": [
+          2.383475293880036,
+          2.3289958585913495,
+          2.2472767056583196
+        ],
+        "name": "ceiling_light_22"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.6333225907391804,
+          0.19332322243364772,
+          0.2953338357792769
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958468,
+        "length": 0.13795567582451493,
+        "intensity": [
+          2.383475293880036,
+          2.3289958585913495,
+          2.2472767056583196
+        ],
+        "name": "ceiling_light_23"
+      },
+      {
+        "type": "area",
+        "position": [
+          -0.8034365535115113,
+          0.19332322243364772,
+          0.2820949253707383
+        ],
+        "normal": [
+          0,
+          -1,
+          0
+        ],
+        "width": 0.06512193392958476,
+        "length": 0.1379556758245151,
+        "intensity": [
+          2.3834752938800308,
+          2.328995858591344,
+          2.2472767056583147
+        ],
+        "name": "ceiling_light_24"
+      }
+    ],
+    "texture": [
+      {
+        "name": "classroomAtlas",
+        "type": "image",
+        "sourcefile": "../renderlib/.inputs/mesh/mwah 177/raytracer/classroom_atlas.png"
+      }
+    ],
+    "shader": [
+      {
+        "name": "textured_diffuse",
+        "type": "Diffuse",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        }
+      },
+      {
+        "name": "desktop_laminate",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.49
+      },
+      {
+        "name": "molded_furniture",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.48
+      },
+      {
+        "name": "rubber_and_vinyl",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.44
+      },
+      {
+        "name": "access_point_shell",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.48
+      },
+      {
+        "name": "status_indicators",
+        "type": "ConstantColor",
+        "color": {
+          "tex": "classroomAtlas"
+        }
+      },
+      {
+        "name": "ceiling_fixture_outer_trim",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas",
+          "data": [
+            1.09,
+            1.13,
+            1.2
+          ]
+        },
+        "ambient": 1
+      },
+      {
+        "name": "light_diffusers",
+        "type": "ConstantColor",
+        "color": {
+          "tex": "classroomAtlas",
+          "data": [
+            1.09,
+            1.075,
+            1.05
+          ]
+        },
+        "visibleInGloss": true
+      },
+      {
+        "name": "ceiling_fixture_inner_trim",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas",
+          "data": [
+            1.59,
+            1.57,
+            1.55
+          ]
+        },
+        "ambient": 1
+      },
+      {
+        "name": "ceiling_hardware",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.49
+      },
+      {
+        "name": "anodized_hardware",
+        "type": "BlinnPhong",
+        "diffuse": [
+          0.39,
+          0.41,
+          0.43
+        ],
+        "specular": [
+          0.2,
+          0.21,
+          0.23
+        ],
+        "phongExp": 74
+      },
+      {
+        "name": "projection_fabric",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.51
+      },
+      {
+        "name": "ceiling_tile",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.75
+      },
+      {
+        "name": "blinnphong_vent_shell",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.86
+      },
+      {
+        "name": "blinnphong_vent_grille",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.74
+      },
+      {
+        "name": "powder_coated_trim",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.48
+      },
+      {
+        "name": "wall_controls_and_raceways",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.48
+      },
+      {
+        "name": "electronics_housings",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.49
+      },
+      {
+        "name": "glossy_optics",
+        "type": "BlinnPhong",
+        "diffuse": [
+          0.06,
+          0.072,
+          0.081
+        ],
+        "specular": [
+          0.33,
+          0.37,
+          0.42
+        ],
+        "phongExp": 147
+      },
+      {
+        "name": "door_veneer",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.47
+      },
+      {
+        "name": "door_vision_panels",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.44
+      },
+      {
+        "name": "printed_signs_and_labels",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.5
+      },
+      {
+        "name": "carpet",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.35
+      },
+      {
+        "name": "acoustic_grilles",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.43
+      },
+      {
+        "name": "projector_housing",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.78
+      },
+      {
+        "name": "blinnphong_outlet_plate",
+        "type": "BlinnPhong",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "specular": [
+          0.22,
+          0.22,
+          0.21
+        ],
+        "phongExp": 90
+      },
+      {
+        "name": "blinnphong_outlet_socket",
+        "type": "BlinnPhong",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "specular": [
+          0.028,
+          0.028,
+          0.027
+        ],
+        "phongExp": 55
+      },
+      {
+        "name": "blinnphong_outlet_insert",
+        "type": "BlinnPhong",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "specular": [
+          0.06,
+          0.06,
+          0.055
+        ],
+        "phongExp": 45
+      },
+      {
+        "name": "cream_wall",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.68
+      },
+      {
+        "name": "red_wall",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.58,
+        "specular": [
+          0.59,
+          0.56,
+          0.53
+        ],
+        "phongExp": 16
+      },
+      {
+        "name": "clock_face",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.49
+      },
+      {
+        "name": "whiteboard_aluminum_frame",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.55
+      },
+      {
+        "name": "whiteboard_center",
+        "type": "BlinnPhong",
+        "diffuse": {
+          "tex": "classroomAtlas",
+          "data": [
+            0.945,
+            0.95,
+            0.976
+          ]
+        },
+        "ambient": 0.54,
+        "specular": [
+          6,
+          6,
+          6
+        ],
+        "phongExp": 1000
+      },
+      {
+        "name": "red_paint",
+        "type": "Lambertian",
+        "diffuse": {
+          "tex": "classroomAtlas"
+        },
+        "ambient": 0.46,
+        "specular": [
+          0.59,
+          0.56,
+          0.53
+        ],
+        "phongExp": 16
+      },
+      {
+        "name": "whiteboard_east",
+        "type": "BlinnPhong",
+        "diffuse": {
+          "tex": "classroomAtlas",
+          "data": [
+            0.945,
+            0.95,
+            0.976
+          ]
+        },
+        "ambient": 0.48,
+        "specular": [
+          6,
+          6,
+          6
+        ],
+        "phongExp": 1000
+      },
+      {
+        "name": "whiteboard_under_screen",
+        "type": "BlinnPhong",
+        "diffuse": {
+          "tex": "classroomAtlas",
+          "data": [
+            0.945,
+            0.95,
+            0.976
+          ]
+        },
+        "ambient": 0.6,
+        "specular": [
+          6,
+          6,
+          6
+        ],
+        "phongExp": 1000
+      },
+      {
+        "name": "whiteboard_red_wall",
+        "type": "BlinnPhong",
+        "diffuse": {
+          "tex": "classroomAtlas",
+          "data": [
+            0.86,
+            0.865,
+            0.887
+          ]
+        },
+        "ambient": 0.92,
+        "specular": [
+          6,
+          6,
+          6
+        ],
+        "phongExp": 1000
+      },
+      {
+        "name": "orange_diffuse",
+        "type": "Diffuse",
+        "diffuse": [
+          0.96,
+          0.37,
+          0.13
+        ]
+      },
+      {
+        "name": "red_ceramic",
+        "type": "BlinnPhong",
+        "diffuse": [
+          0.58,
+          0.055,
+          0.11
+        ],
+        "specular": [
+          0.66,
+          0.59,
+          0.53
+        ],
+        "phongExp": 72,
+        "ambient": 0.15
+      },
+      {
+        "name": "blue_ceramic",
+        "type": "BlinnPhong",
+        "diffuse": [
+          0.07,
+          0.22,
+          0.7
+        ],
+        "specular": [
+          0.7,
+          0.74,
+          0.84
+        ],
+        "phongExp": 92,
+        "ambient": 0.17
+      },
+      {
+        "name": "chrome",
+        "type": "Mirror",
+        "specular": [
+          0.94,
+          0.96,
+          0.99
+        ]
+      },
+      {
+        "name": "clear_glass",
+        "type": "Dielectric",
+        "refractiveIndex": 1.5
+      }
+    ],
+    "shape": [
+      {
+        "name": "room_details_textured_diffuse",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_textured_diffuse.obj",
+        "shader": {
+          "ref": "textured_diffuse"
+        }
+      },
+      {
+        "name": "room_details_desktop_laminate",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_desktop_laminate.obj",
+        "shader": {
+          "ref": "desktop_laminate"
+        }
+      },
+      {
+        "name": "room_details_molded_furniture",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_molded_furniture.obj",
+        "shader": {
+          "ref": "molded_furniture"
+        }
+      },
+      {
+        "name": "baseboards",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/baseboards.obj",
+        "shader": {
+          "ref": "rubber_and_vinyl"
+        }
+      },
+      {
+        "name": "room_details_access_point_shell",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_access_point_shell.obj",
+        "shader": {
+          "ref": "access_point_shell"
+        }
+      },
+      {
+        "name": "room_details_status_indicators",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_status_indicators.obj",
+        "shader": {
+          "ref": "status_indicators"
+        }
+      },
+      {
+        "name": "ceiling_fixture_outer_trim",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_fixture_outer_trim.obj",
+        "shader": {
+          "ref": "ceiling_fixture_outer_trim"
+        }
+      },
+      {
+        "name": "light_diffusers",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/light_diffusers.obj",
+        "shader": {
+          "ref": "light_diffusers"
+        }
+      },
+      {
+        "name": "ceiling_fixture_inner_trim",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_fixture_inner_trim.obj",
+        "shader": {
+          "ref": "ceiling_fixture_inner_trim"
+        }
+      },
+      {
+        "name": "room_details_ceiling_hardware",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_ceiling_hardware.obj",
+        "shader": {
+          "ref": "ceiling_hardware"
+        }
+      },
+      {
+        "name": "room_details_anodized_hardware",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_anodized_hardware.obj",
+        "shader": {
+          "ref": "anodized_hardware"
+        }
+      },
+      {
+        "name": "room_details_projection_fabric",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_projection_fabric.obj",
+        "shader": {
+          "ref": "projection_fabric"
+        }
+      },
+      {
+        "name": "ceiling_tiles",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_tiles.obj",
+        "shader": {
+          "ref": "ceiling_tile"
+        }
+      },
+      {
+        "name": "ceiling_vent_shells",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_vent_shells.obj",
+        "shader": {
+          "ref": "blinnphong_vent_shell"
+        }
+      },
+      {
+        "name": "ceiling_vent_grilles",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/ceiling_vent_grilles.obj",
+        "shader": {
+          "ref": "blinnphong_vent_grille"
+        }
+      },
+      {
+        "name": "room_details_powder_coated_trim",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_powder_coated_trim.obj",
+        "shader": {
+          "ref": "powder_coated_trim"
+        }
+      },
+      {
+        "name": "room_details_wall_controls_and_raceways",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_wall_controls_and_raceways.obj",
+        "shader": {
+          "ref": "wall_controls_and_raceways"
+        }
+      },
+      {
+        "name": "room_details_electronics_housings",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_electronics_housings.obj",
+        "shader": {
+          "ref": "electronics_housings"
+        }
+      },
+      {
+        "name": "room_details_glossy_optics",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_glossy_optics.obj",
+        "shader": {
+          "ref": "glossy_optics"
+        }
+      },
+      {
+        "name": "doors_powder_coated_trim",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_powder_coated_trim.obj",
+        "shader": {
+          "ref": "powder_coated_trim"
+        }
+      },
+      {
+        "name": "door_wood",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/door_wood.obj",
+        "shader": {
+          "ref": "door_veneer"
+        }
+      },
+      {
+        "name": "doors_anodized_hardware",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_anodized_hardware.obj",
+        "shader": {
+          "ref": "anodized_hardware"
+        }
+      },
+      {
+        "name": "doors_wall_controls_and_raceways",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_wall_controls_and_raceways.obj",
+        "shader": {
+          "ref": "wall_controls_and_raceways"
+        }
+      },
+      {
+        "name": "doors_ceiling_hardware",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_ceiling_hardware.obj",
+        "shader": {
+          "ref": "ceiling_hardware"
+        }
+      },
+      {
+        "name": "door_windows",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/door_windows.obj",
+        "shader": {
+          "ref": "door_vision_panels"
+        }
+      },
+      {
+        "name": "doors_printed_signs_and_labels",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/doors_printed_signs_and_labels.obj",
+        "shader": {
+          "ref": "printed_signs_and_labels"
+        }
+      },
+      {
+        "name": "floor",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/floor.obj",
+        "shader": {
+          "ref": "carpet"
+        }
+      },
+      {
+        "name": "raceways_and_controls_rubber_and_vinyl",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/raceways_and_controls_rubber_and_vinyl.obj",
+        "shader": {
+          "ref": "rubber_and_vinyl"
+        }
+      },
+      {
+        "name": "raceways_and_controls_powder_coated_trim",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/raceways_and_controls_powder_coated_trim.obj",
+        "shader": {
+          "ref": "powder_coated_trim"
+        }
+      },
+      {
+        "name": "raceways_and_controls_wall_controls_and_raceways",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/raceways_and_controls_wall_controls_and_raceways.obj",
+        "shader": {
+          "ref": "wall_controls_and_raceways"
+        }
+      },
+      {
+        "name": "raceways_and_controls_anodized_hardware",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/raceways_and_controls_anodized_hardware.obj",
+        "shader": {
+          "ref": "anodized_hardware"
+        }
+      },
+      {
+        "name": "room_details_acoustic_grilles",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_acoustic_grilles.obj",
+        "shader": {
+          "ref": "acoustic_grilles"
+        }
+      },
+      {
+        "name": "room_details_printed_signs_and_labels",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_printed_signs_and_labels.obj",
+        "shader": {
+          "ref": "printed_signs_and_labels"
+        }
+      },
+      {
+        "name": "room_details_projector_housing",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_projector_housing.obj",
+        "shader": {
+          "ref": "projector_housing"
+        }
+      },
+      {
+        "name": "outlet_plates",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/outlet_plates.obj",
+        "shader": {
+          "ref": "blinnphong_outlet_plate"
+        }
+      },
+      {
+        "name": "outlet_sockets",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/outlet_sockets.obj",
+        "shader": {
+          "ref": "blinnphong_outlet_socket"
+        }
+      },
+      {
+        "name": "outlet_inserts",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/outlet_inserts.obj",
+        "shader": {
+          "ref": "blinnphong_outlet_insert"
+        }
+      },
+      {
+        "name": "posters_and_signs",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/posters_and_signs.obj",
+        "shader": {
+          "ref": "printed_signs_and_labels"
+        }
+      },
+      {
+        "name": "cream_walls",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/cream_walls.obj",
+        "shader": {
+          "ref": "cream_wall"
+        }
+      },
+      {
+        "name": "red_walls",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/red_walls.obj",
+        "shader": {
+          "ref": "red_wall"
+        }
+      },
+      {
+        "name": "room_details_clock_face",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/room_details_clock_face.obj",
+        "shader": {
+          "ref": "clock_face"
+        }
+      },
+      {
+        "name": "whiteboard_frames",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_frames.obj",
+        "shader": {
+          "ref": "whiteboard_aluminum_frame"
+        }
+      },
+      {
+        "name": "whiteboard_center",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_center.obj",
+        "shader": {
+          "ref": "whiteboard_center"
+        }
+      },
+      {
+        "name": "whiteboard_wall_controls_and_raceways",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_wall_controls_and_raceways.obj",
+        "shader": {
+          "ref": "wall_controls_and_raceways"
+        }
+      },
+      {
+        "name": "whiteboard_powder_coated_trim",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_powder_coated_trim.obj",
+        "shader": {
+          "ref": "powder_coated_trim"
+        }
+      },
+      {
+        "name": "whiteboard_projection_fabric",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_projection_fabric.obj",
+        "shader": {
+          "ref": "projection_fabric"
+        }
+      },
+      {
+        "name": "whiteboard_red_paint",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_red_paint.obj",
+        "shader": {
+          "ref": "red_paint"
+        }
+      },
+      {
+        "name": "whiteboard_ceiling_hardware",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_ceiling_hardware.obj",
+        "shader": {
+          "ref": "ceiling_hardware"
+        }
+      },
+      {
+        "name": "whiteboard_east",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_east.obj",
+        "shader": {
+          "ref": "whiteboard_east"
+        }
+      },
+      {
+        "name": "whiteboard_under_screen",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_under_screen.obj",
+        "shader": {
+          "ref": "whiteboard_under_screen"
+        }
+      },
+      {
+        "name": "whiteboard_red_wall",
+        "type": "mesh",
+        "file": "../renderlib/.inputs/mesh/mwah 177/raytracer/ray_objects_merged/whiteboard_red_wall.obj",
+        "shader": {
+          "ref": "whiteboard_red_wall"
+        }
+      },
+      {
+        "name": "orange_matte_sphere",
+        "type": "sphere",
+        "center": [
+          0.03,
+          -0.0408688,
+          -0.326
+        ],
+        "radius": 0.0135,
+        "shader": {
+          "ref": "orange_diffuse"
+        }
+      },
+      {
+        "name": "clear_glass_cube_1",
+        "type": "triangle",
+        "v0": [
+          0.0731805,
+          -0.0543688,
+          -0.342982
+        ],
+        "v1": [
+          0.0731805,
+          -0.0323688,
+          -0.342982
+        ],
+        "v2": [
+          0.093982,
+          -0.0323688,
+          -0.3358195
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_2",
+        "type": "triangle",
+        "v0": [
+          0.0731805,
+          -0.0543688,
+          -0.342982
+        ],
+        "v1": [
+          0.093982,
+          -0.0323688,
+          -0.3358195
+        ],
+        "v2": [
+          0.093982,
+          -0.0543688,
+          -0.3358195
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_3",
+        "type": "triangle",
+        "v0": [
+          0.066018,
+          -0.0543688,
+          -0.3221805
+        ],
+        "v1": [
+          0.0868195,
+          -0.0543688,
+          -0.315018
+        ],
+        "v2": [
+          0.0868195,
+          -0.0323688,
+          -0.315018
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_4",
+        "type": "triangle",
+        "v0": [
+          0.066018,
+          -0.0543688,
+          -0.3221805
+        ],
+        "v1": [
+          0.0868195,
+          -0.0323688,
+          -0.315018
+        ],
+        "v2": [
+          0.066018,
+          -0.0323688,
+          -0.3221805
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_5",
+        "type": "triangle",
+        "v0": [
+          0.0731805,
+          -0.0543688,
+          -0.342982
+        ],
+        "v1": [
+          0.093982,
+          -0.0543688,
+          -0.3358195
+        ],
+        "v2": [
+          0.0868195,
+          -0.0543688,
+          -0.315018
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_6",
+        "type": "triangle",
+        "v0": [
+          0.0731805,
+          -0.0543688,
+          -0.342982
+        ],
+        "v1": [
+          0.0868195,
+          -0.0543688,
+          -0.315018
+        ],
+        "v2": [
+          0.066018,
+          -0.0543688,
+          -0.3221805
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_7",
+        "type": "triangle",
+        "v0": [
+          0.0731805,
+          -0.0323688,
+          -0.342982
+        ],
+        "v1": [
+          0.066018,
+          -0.0323688,
+          -0.3221805
+        ],
+        "v2": [
+          0.0868195,
+          -0.0323688,
+          -0.315018
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_8",
+        "type": "triangle",
+        "v0": [
+          0.0731805,
+          -0.0323688,
+          -0.342982
+        ],
+        "v1": [
+          0.0868195,
+          -0.0323688,
+          -0.315018
+        ],
+        "v2": [
+          0.093982,
+          -0.0323688,
+          -0.3358195
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_9",
+        "type": "triangle",
+        "v0": [
+          0.0731805,
+          -0.0543688,
+          -0.342982
+        ],
+        "v1": [
+          0.066018,
+          -0.0543688,
+          -0.3221805
+        ],
+        "v2": [
+          0.066018,
+          -0.0323688,
+          -0.3221805
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_10",
+        "type": "triangle",
+        "v0": [
+          0.0731805,
+          -0.0543688,
+          -0.342982
+        ],
+        "v1": [
+          0.066018,
+          -0.0323688,
+          -0.3221805
+        ],
+        "v2": [
+          0.0731805,
+          -0.0323688,
+          -0.342982
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_11",
+        "type": "triangle",
+        "v0": [
+          0.093982,
+          -0.0543688,
+          -0.3358195
+        ],
+        "v1": [
+          0.093982,
+          -0.0323688,
+          -0.3358195
+        ],
+        "v2": [
+          0.0868195,
+          -0.0323688,
+          -0.315018
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "clear_glass_cube_12",
+        "type": "triangle",
+        "v0": [
+          0.093982,
+          -0.0543688,
+          -0.3358195
+        ],
+        "v1": [
+          0.0868195,
+          -0.0323688,
+          -0.315018
+        ],
+        "v2": [
+          0.0868195,
+          -0.0543688,
+          -0.315018
+        ],
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "chrome_sphere",
+        "type": "sphere",
+        "center": [
+          0.118,
+          -0.0383688,
+          -0.322
+        ],
+        "radius": 0.016,
+        "shader": {
+          "ref": "chrome"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_1",
+        "type": "triangle",
+        "v0": [
+          0.1367886,
+          -0.0543688,
+          -0.3283274
+        ],
+        "v1": [
+          0.1367886,
+          -0.0323688,
+          -0.3283274
+        ],
+        "v2": [
+          0.1573274,
+          -0.0323688,
+          -0.3362114
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_2",
+        "type": "triangle",
+        "v0": [
+          0.1367886,
+          -0.0543688,
+          -0.3283274
+        ],
+        "v1": [
+          0.1573274,
+          -0.0323688,
+          -0.3362114
+        ],
+        "v2": [
+          0.1573274,
+          -0.0543688,
+          -0.3362114
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_3",
+        "type": "triangle",
+        "v0": [
+          0.1446726,
+          -0.0543688,
+          -0.3077885
+        ],
+        "v1": [
+          0.1652114,
+          -0.0543688,
+          -0.3156726
+        ],
+        "v2": [
+          0.1652114,
+          -0.0323688,
+          -0.3156726
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_4",
+        "type": "triangle",
+        "v0": [
+          0.1446726,
+          -0.0543688,
+          -0.3077885
+        ],
+        "v1": [
+          0.1652114,
+          -0.0323688,
+          -0.3156726
+        ],
+        "v2": [
+          0.1446726,
+          -0.0323688,
+          -0.3077885
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_5",
+        "type": "triangle",
+        "v0": [
+          0.1367886,
+          -0.0543688,
+          -0.3283274
+        ],
+        "v1": [
+          0.1573274,
+          -0.0543688,
+          -0.3362114
+        ],
+        "v2": [
+          0.1652114,
+          -0.0543688,
+          -0.3156726
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_6",
+        "type": "triangle",
+        "v0": [
+          0.1367886,
+          -0.0543688,
+          -0.3283274
+        ],
+        "v1": [
+          0.1652114,
+          -0.0543688,
+          -0.3156726
+        ],
+        "v2": [
+          0.1446726,
+          -0.0543688,
+          -0.3077885
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_7",
+        "type": "triangle",
+        "v0": [
+          0.1367886,
+          -0.0323688,
+          -0.3283274
+        ],
+        "v1": [
+          0.1446726,
+          -0.0323688,
+          -0.3077885
+        ],
+        "v2": [
+          0.1652114,
+          -0.0323688,
+          -0.3156726
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_8",
+        "type": "triangle",
+        "v0": [
+          0.1367886,
+          -0.0323688,
+          -0.3283274
+        ],
+        "v1": [
+          0.1652114,
+          -0.0323688,
+          -0.3156726
+        ],
+        "v2": [
+          0.1573274,
+          -0.0323688,
+          -0.3362114
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_9",
+        "type": "triangle",
+        "v0": [
+          0.1367886,
+          -0.0543688,
+          -0.3283274
+        ],
+        "v1": [
+          0.1446726,
+          -0.0543688,
+          -0.3077885
+        ],
+        "v2": [
+          0.1446726,
+          -0.0323688,
+          -0.3077885
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_10",
+        "type": "triangle",
+        "v0": [
+          0.1367886,
+          -0.0543688,
+          -0.3283274
+        ],
+        "v1": [
+          0.1446726,
+          -0.0323688,
+          -0.3077885
+        ],
+        "v2": [
+          0.1367886,
+          -0.0323688,
+          -0.3283274
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_11",
+        "type": "triangle",
+        "v0": [
+          0.1573274,
+          -0.0543688,
+          -0.3362114
+        ],
+        "v1": [
+          0.1573274,
+          -0.0323688,
+          -0.3362114
+        ],
+        "v2": [
+          0.1652114,
+          -0.0323688,
+          -0.3156726
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "blue_glazed_cube_12",
+        "type": "triangle",
+        "v0": [
+          0.1573274,
+          -0.0543688,
+          -0.3362114
+        ],
+        "v1": [
+          0.1652114,
+          -0.0323688,
+          -0.3156726
+        ],
+        "v2": [
+          0.1652114,
+          -0.0543688,
+          -0.3156726
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "small_glass_sphere",
+        "type": "sphere",
+        "center": [
+          0.074,
+          -0.0443688,
+          -0.267
+        ],
+        "radius": 0.01,
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "red_glazed_cube_1",
+        "type": "triangle",
+        "v0": [
+          0.0943023,
+          -0.0543688,
+          -0.270827
+        ],
+        "v1": [
+          0.0943023,
+          -0.0383688,
+          -0.270827
+        ],
+        "v2": [
+          0.109827,
+          -0.0383688,
+          -0.2746977
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_2",
+        "type": "triangle",
+        "v0": [
+          0.0943023,
+          -0.0543688,
+          -0.270827
+        ],
+        "v1": [
+          0.109827,
+          -0.0383688,
+          -0.2746977
+        ],
+        "v2": [
+          0.109827,
+          -0.0543688,
+          -0.2746977
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_3",
+        "type": "triangle",
+        "v0": [
+          0.098173,
+          -0.0543688,
+          -0.2553023
+        ],
+        "v1": [
+          0.1136977,
+          -0.0543688,
+          -0.259173
+        ],
+        "v2": [
+          0.1136977,
+          -0.0383688,
+          -0.259173
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_4",
+        "type": "triangle",
+        "v0": [
+          0.098173,
+          -0.0543688,
+          -0.2553023
+        ],
+        "v1": [
+          0.1136977,
+          -0.0383688,
+          -0.259173
+        ],
+        "v2": [
+          0.098173,
+          -0.0383688,
+          -0.2553023
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_5",
+        "type": "triangle",
+        "v0": [
+          0.0943023,
+          -0.0543688,
+          -0.270827
+        ],
+        "v1": [
+          0.109827,
+          -0.0543688,
+          -0.2746977
+        ],
+        "v2": [
+          0.1136977,
+          -0.0543688,
+          -0.259173
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_6",
+        "type": "triangle",
+        "v0": [
+          0.0943023,
+          -0.0543688,
+          -0.270827
+        ],
+        "v1": [
+          0.1136977,
+          -0.0543688,
+          -0.259173
+        ],
+        "v2": [
+          0.098173,
+          -0.0543688,
+          -0.2553023
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_7",
+        "type": "triangle",
+        "v0": [
+          0.0943023,
+          -0.0383688,
+          -0.270827
+        ],
+        "v1": [
+          0.098173,
+          -0.0383688,
+          -0.2553023
+        ],
+        "v2": [
+          0.1136977,
+          -0.0383688,
+          -0.259173
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_8",
+        "type": "triangle",
+        "v0": [
+          0.0943023,
+          -0.0383688,
+          -0.270827
+        ],
+        "v1": [
+          0.1136977,
+          -0.0383688,
+          -0.259173
+        ],
+        "v2": [
+          0.109827,
+          -0.0383688,
+          -0.2746977
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_9",
+        "type": "triangle",
+        "v0": [
+          0.0943023,
+          -0.0543688,
+          -0.270827
+        ],
+        "v1": [
+          0.098173,
+          -0.0543688,
+          -0.2553023
+        ],
+        "v2": [
+          0.098173,
+          -0.0383688,
+          -0.2553023
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_10",
+        "type": "triangle",
+        "v0": [
+          0.0943023,
+          -0.0543688,
+          -0.270827
+        ],
+        "v1": [
+          0.098173,
+          -0.0383688,
+          -0.2553023
+        ],
+        "v2": [
+          0.0943023,
+          -0.0383688,
+          -0.270827
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_11",
+        "type": "triangle",
+        "v0": [
+          0.109827,
+          -0.0543688,
+          -0.2746977
+        ],
+        "v1": [
+          0.109827,
+          -0.0383688,
+          -0.2746977
+        ],
+        "v2": [
+          0.1136977,
+          -0.0383688,
+          -0.259173
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "red_glazed_cube_12",
+        "type": "triangle",
+        "v0": [
+          0.109827,
+          -0.0543688,
+          -0.2746977
+        ],
+        "v1": [
+          0.1136977,
+          -0.0383688,
+          -0.259173
+        ],
+        "v2": [
+          0.1136977,
+          -0.0543688,
+          -0.259173
+        ],
+        "shader": {
+          "ref": "red_ceramic"
+        }
+      },
+      {
+        "name": "back_orange_sphere",
+        "type": "sphere",
+        "center": [
+          -0.65,
+          -0.1348482,
+          -0.287
+        ],
+        "radius": 0.061,
+        "shader": {
+          "ref": "orange_diffuse"
+        }
+      },
+      {
+        "name": "back_glass_sphere",
+        "type": "sphere",
+        "center": [
+          -0.52,
+          -0.1328482,
+          0.284
+        ],
+        "radius": 0.063,
+        "shader": {
+          "ref": "clear_glass"
+        }
+      },
+      {
+        "name": "back_blue_cube_1",
+        "type": "triangle",
+        "v0": [
+          -0.601126,
+          -0.1958482,
+          -0.02433
+        ],
+        "v1": [
+          -0.601126,
+          -0.0818482,
+          -0.02433
+        ],
+        "v2": [
+          -0.49067,
+          -0.0818482,
+          0.003874
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_2",
+        "type": "triangle",
+        "v0": [
+          -0.601126,
+          -0.1958482,
+          -0.02433
+        ],
+        "v1": [
+          -0.49067,
+          -0.0818482,
+          0.003874
+        ],
+        "v2": [
+          -0.49067,
+          -0.1958482,
+          0.003874
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_3",
+        "type": "triangle",
+        "v0": [
+          -0.62933,
+          -0.1958482,
+          0.086126
+        ],
+        "v1": [
+          -0.518874,
+          -0.1958482,
+          0.11433
+        ],
+        "v2": [
+          -0.518874,
+          -0.0818482,
+          0.11433
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_4",
+        "type": "triangle",
+        "v0": [
+          -0.62933,
+          -0.1958482,
+          0.086126
+        ],
+        "v1": [
+          -0.518874,
+          -0.0818482,
+          0.11433
+        ],
+        "v2": [
+          -0.62933,
+          -0.0818482,
+          0.086126
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_5",
+        "type": "triangle",
+        "v0": [
+          -0.601126,
+          -0.1958482,
+          -0.02433
+        ],
+        "v1": [
+          -0.49067,
+          -0.1958482,
+          0.003874
+        ],
+        "v2": [
+          -0.518874,
+          -0.1958482,
+          0.11433
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_6",
+        "type": "triangle",
+        "v0": [
+          -0.601126,
+          -0.1958482,
+          -0.02433
+        ],
+        "v1": [
+          -0.518874,
+          -0.1958482,
+          0.11433
+        ],
+        "v2": [
+          -0.62933,
+          -0.1958482,
+          0.086126
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_7",
+        "type": "triangle",
+        "v0": [
+          -0.601126,
+          -0.0818482,
+          -0.02433
+        ],
+        "v1": [
+          -0.62933,
+          -0.0818482,
+          0.086126
+        ],
+        "v2": [
+          -0.518874,
+          -0.0818482,
+          0.11433
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_8",
+        "type": "triangle",
+        "v0": [
+          -0.601126,
+          -0.0818482,
+          -0.02433
+        ],
+        "v1": [
+          -0.518874,
+          -0.0818482,
+          0.11433
+        ],
+        "v2": [
+          -0.49067,
+          -0.0818482,
+          0.003874
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_9",
+        "type": "triangle",
+        "v0": [
+          -0.601126,
+          -0.1958482,
+          -0.02433
+        ],
+        "v1": [
+          -0.62933,
+          -0.1958482,
+          0.086126
+        ],
+        "v2": [
+          -0.62933,
+          -0.0818482,
+          0.086126
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_10",
+        "type": "triangle",
+        "v0": [
+          -0.601126,
+          -0.1958482,
+          -0.02433
+        ],
+        "v1": [
+          -0.62933,
+          -0.0818482,
+          0.086126
+        ],
+        "v2": [
+          -0.601126,
+          -0.0818482,
+          -0.02433
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_11",
+        "type": "triangle",
+        "v0": [
+          -0.49067,
+          -0.1958482,
+          0.003874
+        ],
+        "v1": [
+          -0.49067,
+          -0.0818482,
+          0.003874
+        ],
+        "v2": [
+          -0.518874,
+          -0.0818482,
+          0.11433
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      },
+      {
+        "name": "back_blue_cube_12",
+        "type": "triangle",
+        "v0": [
+          -0.49067,
+          -0.1958482,
+          0.003874
+        ],
+        "v1": [
+          -0.518874,
+          -0.0818482,
+          0.11433
+        ],
+        "v2": [
+          -0.518874,
+          -0.1958482,
+          0.11433
+        ],
+        "shader": {
+          "ref": "blue_ceramic"
+        }
+      }
+    ]
+  }
+}
