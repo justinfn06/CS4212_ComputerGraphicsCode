@@ -18,11 +18,11 @@
         ],
         "lookatPoint": [
           0.098,
-          -0.041,
-          -0.315
+          -0.072,
+          -0.312
         ],
         "focalLength": 1,
-        "imagePlaneWidth": 0.92
+        "imagePlaneWidth": 1.26
       }
     ],
     "light": [

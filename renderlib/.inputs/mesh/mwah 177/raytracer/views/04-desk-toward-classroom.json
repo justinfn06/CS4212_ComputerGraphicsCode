@@ -13,16 +13,16 @@
         "type": "perspective",
         "position": [
           0.122,
-          0.123,
-          -0.48
+          0.129,
+          -0.501
         ],
         "lookatPoint": [
           0.121,
-          -0.045,
-          -0.138
+          -0.055,
+          -0.146
         ],
         "focalLength": 1,
-        "imagePlaneWidth": 1.66
+        "imagePlaneWidth": 2.08
       }
     ],
     "light": [
